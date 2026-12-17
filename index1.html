@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Loadout Locker">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEkklEQVR4Xu3cMW4UURCE4TEiWZw6QKTcyAflRqSIgNgxgSULIe94+9W811Wz/5eDp9vV5fVq5YfL5XED3vOJteAawgHCgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgbrP9X/S6eX5qfPLy778+CP/H+sk/VhJT8a2hY2QFA4sFhOOE9TGq6BBYsKB9TLCEXRtt0gZJyMcaBEQjpQ7K4kYKiAcZ+WfD/dw+G/wxKzDcfpkmA9oHQ708g2H+VUdxXlM33CgnWk4nO/pcLbDmobj3njmwzEcnpu6Q2Ef9tnn8FGa4WS/PD85PP+/7JpjeLkmmzV5jEN4hWM4GefgNr5XOIZZ3avVwyiMwuF2Ny2slmAUjmGGl6o8kk8+XMLhsxG8cQnHMOVGp1IezORULMJhsovDKflwYBGOYenb3+FwMP3hcNjCPNHxbQ6Hkozovd9CWc4hmsNxD5QQ9+ajMxzK5MrGcaPOcAyLS4bywMoJidrC0ThzCyUfXdrCMSxxy6KuQ+oJR9e0vZRYt2ysJxzDlP2iqiEcLUdgQgn3+r2tDocyobJZDFgdDigRV05rwNJwKLMpO8WYpeHAKyXoyoFVrQuHMpWyTU/KRMomS9aFY5iyRygWhWNZ2IMooV+zz0XhGKZsEKIV4VgT80RK9BdsdXo4lBmU3UE3PRzYpxyAcni3mBsO5emVrWVRJlU2/KH4v8/x+9fPD4ds9PXb98avLprYHEqolWNKpMyr7HnfxHAg3axwKHFWziiXMrWy7R2zwoETmBIOJcjKAaVTZld2fs2UcLgNmUL5Bis7XxoOnMOU5gj6PIsPt9rYtmnhwAnMag7Ko8SwNrZte7hcHktjVHmObcV2RRObA+mmh0P5FUs5qRTKjMpubzE9HMi1IhxKwJXD8qdMp2z1RivCgVCLwqHEXDkvZ8pcyj5vtygcvO3xH/9k8A4p9qxrDsrjTURt0BywaQ7KY9tiaqOnOZRX2kohO1CeX9nbmKWvOZClJxzKESjH10t5cmVjw3rCgQht4VBOQTnBLsozK7tStIUD/jrDoRyEcojrKU+rbEnUGY47edsjNBk973MgRXNznL48cmuD5sCe/uY4cXlE14ZRcyivyZXvwTzKUynbOJBFc8CTUTiUc1HOdAbleZQ9HMsoHHDjFQ7laJRjPZbyJMoGDucVDlixC4dyOsrJHkV5BmX2Gab/CYYxyopDuSXD6H0OGLL7sfLK8Iym8pzXNBxw4BsOz2OawXZS33DcyQ8X22TwghR7rJvj9OXhXBs0B5Kb48TlYV4bNAfCm+OU5eFfG0nNEbHNG6XM4v7bCholhSPl4PYFTZEUDiwWFo6gs3tX1vObftgHDsKaAysRDlxFOEA4UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHLjqL4W3QUpM3xBQAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEkklEQVR4Xu3cMW4UURCE4TEiWZw6QKTcyAflRqSIgNgxgSULIe94+9W811Wz/5eDp9vV5fVq5YfL5XED3vOJteAawgHCgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgTqaAzQH6mgO0ByoozlAc6CO5gDNgbrP9X/S6eX5qfPLy778+CP/H+sk/VhJT8a2hY2QFA4sFhOOE9TGq6BBYsKB9TLCEXRtt0gZJyMcaBEQjpQ7K4kYKiAcZ+WfD/dw+G/wxKzDcfpkmA9oHQ708g2H+VUdxXlM33CgnWk4nO/pcLbDmobj3njmwzEcnpu6Q2Ef9tnn8FGa4WS/PD85PP+/7JpjeLkmmzV5jEN4hWM4GefgNr5XOIZZ3avVwyiMwuF2Ny2slmAUjmGGl6o8kk8+XMLhsxG8cQnHMOVGp1IezORULMJhsovDKflwYBGOYenb3+FwMP3hcNjCPNHxbQ6Hkozovd9CWc4hmsNxD5QQ9+ajMxzK5MrGcaPOcAyLS4bywMoJidrC0ThzCyUfXdrCMSxxy6KuQ+oJR9e0vZRYt2ysJxzDlP2iqiEcLUdgQgn3+r2tDocyobJZDFgdDigRV05rwNJwKLMpO8WYpeHAKyXoyoFVrQuHMpWyTU/KRMomS9aFY5iyRygWhWNZ2IMooV+zz0XhGKZsEKIV4VgT80RK9BdsdXo4lBmU3UE3PRzYpxyAcni3mBsO5emVrWVRJlU2/KH4v8/x+9fPD4ds9PXb98avLprYHEqolWNKpMyr7HnfxHAg3axwKHFWziiXMrWy7R2zwoETmBIOJcjKAaVTZld2fs2UcLgNmUL5Bis7XxoOnMOU5gj6PIsPt9rYtmnhwAnMag7Ko8SwNrZte7hcHktjVHmObcV2RRObA+mmh0P5FUs5qRTKjMpubzE9HMi1IhxKwJXD8qdMp2z1RivCgVCLwqHEXDkvZ8pcyj5vtygcvO3xH/9k8A4p9qxrDsrjTURt0BywaQ7KY9tiaqOnOZRX2kohO1CeX9nbmKWvOZClJxzKESjH10t5cmVjw3rCgQht4VBOQTnBLsozK7tStIUD/jrDoRyEcojrKU+rbEnUGY47edsjNBk973MgRXNznL48cmuD5sCe/uY4cXlE14ZRcyivyZXvwTzKUynbOJBFc8CTUTiUc1HOdAbleZQ9HMsoHHDjFQ7laJRjPZbyJMoGDucVDlixC4dyOsrJHkV5BmX2Gab/CYYxyopDuSXD6H0OGLL7sfLK8Iym8pzXNBxw4BsOz2OawXZS33DcyQ8X22TwghR7rJvj9OXhXBs0B5Kb48TlYV4bNAfCm+OU5eFfG0nNEbHNG6XM4v7bCholhSPl4PYFTZEUDiwWFo6gs3tX1vObftgHDsKaAysRDlxFOEA4UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHKA5UEdzgOZAHc0BmgN1NAdoDtTRHLjqL4W3QUpM3xBQAAAAAElFTkSuQmCC">
+<title>index1</title>
+<meta name="claude:search" content="Unofficial loadout companion for the extraction shooter Marathon: save several loadouts, build them slot by slot with weapons, per-weapon mods, chips, cores, implants, shield, backpack and equipment, browse an item database by category with a detail page for every item, and check the zones on a map tab. Dark interface with acid-lime accents, condensed uppercase headings, original robot avatars and item glyphs, mobile app layout with a bottom tab bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terse field terminal, a Runner's kit locker.
+   IDEA: an armory locker app – loadout cards, slot rows, a parts catalogue.
+   PICTURE: original robot avatars and item glyphs on dark tiles, lime highlights.
+   COLOUR and TYPE: near-black graphite, acid lime lead, one tint per item category; Barlow Condensed + Barlow.
+   LAYOUT: app column with bottom tab bar; sheets and a detail panel slide over. */
+:root{color-scheme:dark;--bg:#0b0d0a;--s1:#141712;--s2:#1b1f18;--s3:#252a21;--line:#2b3027;--ink:#eef0e6;--mute:#90958a;--lime:#ff5b1f;--on:#10120d;--hot:#ff6a55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit;font-size:16px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.small{font-size:13px}.mute{color:var(--mute)}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+
+<style>
+.app{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--lime);display:block;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.brand b{font:800 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:480px){#activeLbl{display:none}.brand b{font-size:20px}.brand small{letter-spacing:.12em}}
+.brand small{display:block;font:600 11px Barlow,sans-serif;color:var(--mute);letter-spacing:.2em;text-transform:uppercase}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--s1);display:grid;place-items:center}
+.ib svg{width:20px;height:20px}
+.nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,600px);display:grid;grid-template-columns:repeat(4,1fr);background:#0f120dee;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:15}
+@media(min-width:620px){.nav{bottom:14px;border:1px solid var(--line);border-radius:22px;padding:6px}}
+.nav a{display:grid;justify-items:center;gap:2px;padding:8px 0;color:var(--mute);text-decoration:none;font:700 12px Barlow,sans-serif;border-radius:14px;min-height:52px}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current=page]{color:var(--lime)}
+.view{display:none}.view.on{display:block;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.h1{font-size:clamp(30px,6vw,44px);font-weight:800}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:6px 0 18px}
+.tabs button{border:0;background:none;padding:10px 0;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+.btn{min-height:52px;border:0;border-radius:14px;background:var(--lime);color:var(--on);font:800 17px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.o{background:transparent;color:var(--lime);border:1.5px solid var(--lime)}
+.btn.g{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
+.btn.w{width:100%}
+.th{--c:var(--lime);width:56px;height:56px;border-radius:14px;flex:none;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--c) 38%,#1c2119),#141712 70%);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.th svg{width:58%;height:58%}.th.wpn svg{width:86%;height:auto}.th.av svg{width:100%;height:100%}
+.th.lg{width:100%;height:auto;aspect-ratio:16/9;border-radius:22px}.th.lg svg{width:34%;height:auto}.th.lg.wpn svg{width:70%}.th.lg.av svg{width:100%;height:100%}
+.th.sm{width:44px;height:44px;border-radius:12px}
+.badge{font:800 12px Barlow,sans-serif;background:var(--lime);color:var(--on);border-radius:8px;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.new{font:700 11px Barlow,sans-serif;background:var(--hot);color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;text-transform:uppercase}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--s1);font-weight:700;font-size:14px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--lime);color:var(--on);border-color:var(--lime)}
+.chips .rd{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--r);margin-right:6px}
+#dbrar button[aria-pressed=true][style]{background:var(--r);border-color:var(--r)}
+.srch{position:relative}.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+.srch input{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:0 14px 0 42px}
+.empty{padding:24px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:18px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--on);padding:10px 10px 10px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:60;font-weight:600;max-width:calc(100% - 32px)}
+.toast.on{display:flex}.toast button{min-height:40px;border:0;border-radius:10px;background:var(--lime);color:var(--on);font-weight:800;padding:0 12px}
+</style>
+<style>
+/* mockup-style screens */
+.vh{display:flex;align-items:center;gap:10px;padding:18px 0 12px}
+.vh h1{flex:1;font-size:clamp(24px,5.4vw,34px);font-weight:800}
+.vh .ib{flex:none}
+.syncLbl{color:var(--mute);display:flex;align-items:center;gap:8px}.syncLbl::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.syncLbl[data-s=cloud]::before{background:var(--lime)}.syncLbl[data-s=error]::before{background:var(--hot)}
+.bar[hidden]{display:none}
+.hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#0e110c;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:4px}
+.hero .hart{position:absolute;inset:0}.hero .hart svg{width:100%;height:100%;display:block}
+.hero .hart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0d0a00 30%,#0b0d0aee 88%)}
+.hero .tag{position:relative;margin:0;padding:0 20px 18px;font:800 clamp(34px,9vw,54px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#eef0e6}
+.hero .tag em{font-style:normal;color:var(--lime)}
+.hero .hsub{position:relative;margin:0;padding:0 20px 20px;color:#c9ccbf;max-width:38ch}
+a.btn{text-decoration:none}
+.btn.big{min-height:62px;font-size:21px;margin-top:14px;border-radius:16px}
+.hlinks{display:grid;gap:8px;margin-top:10px}
+.hlinks a,.hlinks button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);text-decoration:none;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;text-align:left;width:100%}
+.hlinks svg{width:20px;height:20px;color:var(--lime);flex:none}.hlinks span{margin-left:auto;color:var(--mute)}
+.hact{margin-top:18px}
+.utabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:4px 0 16px}
+.utabs button{flex:none;border:0;background:none;padding:10px 0;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px;white-space:nowrap}
+.utabs button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+.lbig{position:relative;border-radius:22px;overflow:hidden;border:1.5px solid var(--lime);background:var(--s1);margin-bottom:12px}
+.lbig .lhead{aspect-ratio:16/7}
+.lbig .strip{padding:12px 14px 14px}
+.lrow{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:10px}
+.lrow .lr{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:0;min-height:64px}
+.lrow .av{width:64px;height:64px;border-radius:14px;overflow:hidden;flex:none}.lrow .av svg{width:100%;height:100%;display:block}
+.lrow b{display:block;font:800 19px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.lrow small{display:block;color:var(--mute);font-weight:600;font-size:13px;margin-top:2px}
+.lrow .more{width:44px;height:44px;border-radius:12px;border:0;background:none;color:var(--mute);font-size:22px;letter-spacing:1px}
+.lrow.on{border-color:var(--lime)}
+.cat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.cat3{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cat3 button{border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:14px 8px 12px;display:grid;justify-items:center;gap:8px;text-align:center;min-height:112px}
+.cat3 .th{background:none;border:0;width:44px;height:44px}
+.cat3 b{font-size:14px;font-weight:700;line-height:1.1}.cat3 small{color:var(--mute);font-size:12px;font-weight:600}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.leg button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:8px 0;font-weight:600;font-size:15px;text-align:left;min-height:40px}
+.leg i{width:12px;height:12px;border-radius:50%;background:var(--r);flex:none}
+.ib.fl{position:relative}.ib .dot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--lime);color:var(--on);font:800 11px/18px Barlow,sans-serif;padding:0 4px}
+.srch.wf{display:flex;gap:8px}.srch.wf input{flex:1}.srch.wf .ib{position:static;transform:none;width:50px;height:50px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 2px;min-height:48px;font-weight:600;font-size:16px;text-align:left;border-bottom:1px solid var(--line)}
+.ck i.d{width:12px;height:12px;border-radius:50%;background:var(--r)}
+.ck .box{margin-left:auto;width:24px;height:24px;border-radius:6px;border:2px solid var(--mute);display:grid;place-items:center;color:var(--on);font-weight:900;font-size:15px}
+.ck[aria-pressed=true] .box{background:var(--lime);border-color:var(--lime)}
+.sfoot{position:sticky;bottom:-32px;background:linear-gradient(180deg,#0b0d0a00,var(--bg) 30%);padding:16px 0 4px;display:grid;gap:8px;margin-top:6px}
+label.f select{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:0 14px;color:var(--ink);font-weight:700;font-size:17px}
+.sumh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sumh h2{font-size:clamp(30px,7vw,40px)}
+.sstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.sstrip .th{width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+.ov{width:100%;border-collapse:collapse}.ov td{padding:10px 0;border-bottom:1px solid var(--line)}.ov td:last-child{text-align:right;font-weight:800}
+.bars{display:inline-block;width:90px;height:6px;border-radius:3px;background:var(--s3);vertical-align:middle;margin-right:8px;overflow:hidden}.bars i{display:block;height:100%;background:var(--lime)}
+.ready{min-height:60vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:30px 0}
+.ready .ok{width:96px;height:96px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--on);box-shadow:0 0 40px #ff5b1f55}
+.ready .ok svg{width:48px;height:48px}
+.ready h2{font-size:34px}.ready p{margin:0;color:var(--mute);max-width:34ch}
+.ready .rb{display:grid;gap:10px;width:min(100%,380px);margin-top:14px}
+textarea.code{width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--s1);padding:12px;color:var(--ink);font:14px ui-monospace,monospace;resize:vertical}
+</style>
+<div class="app">
+ <header class="bar" id="topbar"><div class="brand"><i></i><div><b>Loadout Locker</b><small>Unofficial · for Marathon</small></div></div><span class="small mute" id="activeLbl"></span></header>
+ <main>
+
+<style>
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.lcard{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.lcard.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
+.lhead{position:relative;display:block;width:100%;border:0;padding:0;background:none;text-align:left;aspect-ratio:16/8;overflow:hidden}
+.lhead svg{width:100%;height:100%;display:block}
+.lhead .t{position:absolute;left:16px;right:16px;bottom:12px;display:grid;gap:2px}
+.lhead .t b{font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-shadow:0 2px 12px #000a}
+.lhead .t small{color:#e8eadf;font-weight:600;text-shadow:0 1px 8px #000a}
+.lhead .badge{position:absolute;top:12px;right:12px}
+.strip{display:flex;gap:8px;padding:12px 14px 4px;overflow-x:auto}
+.lact{display:flex;gap:6px;padding:10px 14px 14px;flex-wrap:wrap}
+.lact button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--s2);padding:0 12px;font-weight:700;font-size:14px}
+.lact button.p{background:var(--lime);color:var(--on);border-color:var(--lime)}
+</style>
+<section id="v-home" class="view">
+ <div class="hero"><div class="hart" id="hart"></div><p class="tag">Plan.<br>Build.<br><em>Survive.</em></p><p class="hsub">Your loadouts, every item and the zones – in one locker.</p></div>
+ <a class="btn w big" href="#loadouts">View loadouts →</a>
+ <div class="hlinks"><a href="#build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Build a loadout<span>›</span></a><a href="#database"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Item database<span>›</span></a><a href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Map &amp; zones<span>›</span></a></div>
+ <div class="hact" id="hact"></div>
+</section>
+<section id="v-sum" class="view"></section>
+<section id="v-ready" class="view"></section>
+<section id="v-loadouts" class="view">
+ <div class="vh"><h1>Loadouts</h1><button class="ib" type="button" id="lnew" aria-label="New loadout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+ <p class="syncLbl" data-s="local" style="margin:2px 0 14px">Saved on this device only</p>
+ <div class="utabs" role="group" aria-label="Loadout list"><button type="button" data-lt="mine" aria-pressed="true">My loadouts</button><button type="button" data-lt="presets" aria-pressed="false">Preset builds</button><button type="button" data-lt="import" aria-pressed="false">Import</button></div>
+ <div id="lgrid"></div>
+ <button class="btn o w" type="button" id="newL" style="margin-top:16px">+ New loadout</button>
+ <p class="small mute" id="presetNote" hidden style="margin-top:10px">Presets are suggestions from this app, not official builds. Using one makes an editable copy.</p>
+</section>
+
+<style>
+.bwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:20px;align-items:start}
+@media(max-width:860px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+.who{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+@media(min-width:861px){.who{position:sticky;top:16px}}
+.who .pic{position:relative;aspect-ratio:16/10}.who .pic svg{width:100%;height:100%;display:block}
+.who .pic b{position:absolute;left:16px;bottom:12px;font:800 28px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-shadow:0 2px 12px #000a}
+.who .in{padding:14px 16px 18px;display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+label.f input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--ink)}
+.shellbar{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 6px}
+.shellbar button{flex:none;width:60px;border:0;padding:0;background:none;display:grid;gap:4px;justify-items:center;font-size:12px;font-weight:700;color:var(--mute)}
+.shellbar .a{width:52px;height:52px;border-radius:14px;overflow:hidden;display:block;opacity:.7}
+.shellbar button[aria-pressed=true]{color:var(--lime)}.shellbar button[aria-pressed=true] .a{opacity:1;outline:3px solid var(--lime);outline-offset:2px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{font-size:14px;padding:9px 12px;border-radius:12px;background:var(--s2);border-left:3px solid var(--mute)}
+.checks li.ok{border-color:var(--lime)}.checks li.warn{border-color:var(--hot)}
+.sec{font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:18px 0 8px;display:flex;justify-content:space-between}
+.sec:first-child{margin-top:0}
+.srow{display:flex;align-items:stretch;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.srow .sb{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:10px 12px;min-height:76px}
+.srow .sb small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.srow .sb b{display:block;font-size:16px;line-height:1.25}
+.srow .sb b.e{color:var(--mute);font-weight:500}
+.srow .sb em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:2px}
+.srow .chev{margin-left:auto;color:var(--mute);font-size:22px;padding-left:6px}
+.srow .x{width:44px;border:0;background:none;color:var(--mute);font-size:22px;border-left:1px solid var(--line);border-radius:0 16px 16px 0}
+.mchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.mchips span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--s3)}
+.mchips span.off{background:none;border:1px dashed var(--line);color:var(--mute)}
+.cons{display:grid;gap:8px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:10px 12px;flex-wrap:wrap}
+.step{display:grid;grid-template-columns:44px 56px 44px;gap:6px;align-items:center}
+.step button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);font-size:20px;font-weight:700}
+.step input{height:44px;text-align:center;font-weight:800;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.save{position:sticky;bottom:calc(90px + env(safe-area-inset-bottom));display:flex;gap:8px;margin-top:16px;z-index:5}
+.save .btn.w{flex:1}
+</style>
+<section id="v-build" class="view">
+ <div class="vh"><a class="ib" href="#loadouts" aria-label="Back to loadouts" style="color:inherit;text-decoration:none">‹</a><h1>Loadout builder</h1><button class="ib" type="button" data-act="save" aria-label="Save loadout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg></button><button class="ib" type="button" data-act="copy" aria-label="Copy loadout as text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+ <div class="bwrap" style="margin-top:4px">
+  <aside class="who" id="who"></aside>
+  <div><div id="slots"></div>
+   <p class="sec">Consumables</p><div class="cons" id="cons"></div>
+   <div class="save"><button class="btn w" type="button" data-act="save">Save loadout</button><button class="btn g" type="button" data-act="new">New</button></div></div>
+ </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:6px}
+.cat{border:1px solid var(--line);background:var(--s1);border-radius:18px;padding:14px;display:grid;gap:10px;text-align:left;min-height:120px}
+.cat b{font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.cat small{color:var(--mute);font-weight:600}
+.list{display:grid;gap:8px}
+.irow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:10px 12px;text-align:left;min-height:72px}
+.irow b{display:block;font-size:16px;line-height:1.25}.irow small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.irow .chev{margin-left:auto;color:var(--mute);font-size:22px}
+.count{font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 8px}
+</style>
+<section id="v-database" class="view">
+ <div class="vh"><h1>Item database</h1><button class="ib fl" type="button" id="dbflt" aria-label="Filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="dot" id="dbfn" hidden></span></button></div>
+ <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="dbq" placeholder="Search items…" aria-label="Search items"><button type="button" id="dbx" class="sx" aria-label="Clear search" hidden>×</button></div>
+ <div class="utabs" id="dbcats" style="margin-top:12px" role="group" aria-label="Category"></div>
+ <div class="chips" id="dbsub" role="group" aria-label="Filter"></div>
+ <div id="dbout"></div>
+</section>
+
+<style>
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.zc{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.zc .pic{position:relative;aspect-ratio:16/9}.zc .pic svg{width:100%;height:100%;display:block}
+.zpic,.zdel{position:absolute;top:10px;z-index:1;min-height:36px;padding:0 12px;border-radius:10px;background:rgba(10,10,12,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid #ffffff30;display:inline-flex;align-items:center;font-weight:700;font-size:13px;cursor:pointer}.zpic{right:10px}.zdel{right:auto;left:10px;width:36px;justify-content:center;padding:0;font-size:18px}
+.zc .pic h3{position:absolute;left:16px;bottom:12px;font-size:28px;text-shadow:0 2px 12px #000a}
+.pips{position:absolute;right:14px;bottom:16px;display:flex;gap:4px}.pips i{width:18px;height:7px;border-radius:3px;background:#ffffff44}.pips i.on{background:var(--hot)}
+.zc .b{padding:14px 16px 18px;display:grid;gap:8px}.zc p{margin:0}
+.tip{background:var(--s2);border-radius:12px;padding:9px 12px;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:10px}
+.mode{background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:16px;padding:14px}
+.mode p{margin:6px 0 0;font-size:15px}
+</style>
+<section id="v-more" class="view">
+ <div class="vh"><h1>More</h1></div>
+ <p class="sec">Map · Tau Ceti IV</p>
+ <p class="mute" style="margin:0;max-width:60ch">Zones get tougher from Perimeter to the Cryo Archive. Red bars show the danger level.</p>
+ <div class="zgrid" id="zones"></div>
+ <p class="sec" style="margin-top:28px">Game modes</p>
+ <div class="modes" id="modes"></div>
+ <p class="sec" style="margin-top:28px">About</p>
+ <p class="small mute" style="margin:0 0 10px;max-width:80ch">Unofficial fan project, not affiliated with Bungie. Names as in game, current as of the Symbiosis update (Dec 8, 2026). Item facts, rarities and mod compatibility follow the Marathon fandom wiki (plus marathon-guide.com); descriptions are short summaries written for this app. Avatars, item glyphs and zone pictures are original illustrations.</p>
+</section>
+ </main>
+</div>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#loadouts" data-also="build sum ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Loadouts</a>
+ <a href="#database"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Database</a>
+ <a href="#more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>More</a>
+</nav>
+
+<style>
+.layer{position:fixed;inset:0;display:none}.layer.on{display:block}
+.layer .bg{position:absolute;inset:0;background:#000b;animation:fd .2s}
+.pn{position:absolute;right:0;top:0;bottom:0;width:min(520px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;animation:sl .25s ease}
+@media(max-width:700px){#sheet .pn,#act .pn{top:auto;left:0;width:100%;max-height:90vh;border-radius:24px 24px 0 0;border:1px solid var(--line);animation:ri .25s ease}}
+@keyframes fd{from{opacity:0}}@keyframes sl{from{transform:translateX(30px);opacity:0}}@keyframes ri{from{transform:translateY(30px);opacity:0}}
+.pn header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pn header h2{flex:1;font-size:22px}
+.pn .sc{overflow-y:auto;padding:16px 16px 32px;display:grid;gap:10px;align-content:start}
+#sheet{z-index:30}#detail{z-index:40}#act{z-index:50}
+.pick{display:flex;gap:6px;align-items:stretch}
+.pick .irow{flex:1}
+.pick .irow[aria-pressed=true]{border:2px solid var(--lime);background:#1a2110}
+.pick .irow[aria-pressed=true] b::after{content:" ✓";color:var(--lime)}
+.pick .inf{width:48px;border-radius:16px;border:1px solid var(--line);background:var(--s1);font:800 18px "Barlow Condensed",sans-serif;color:var(--mute)}
+.ogrp{display:flex;align-items:center;gap:8px;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.ogrp svg{width:18px;height:18px;color:var(--lime)}.ogrp span{margin-left:auto;font:600 12px Barlow,sans-serif;color:var(--mute);text-transform:none;letter-spacing:0;text-align:right}
+.dhero{display:grid;gap:12px}
+.th.ph{padding:0;background:#000}.th.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.picbar{display:grid;gap:8px;margin-top:22px}
+.dnrow{display:flex;align-items:flex-start;gap:12px}.dnrow .dname{flex:1;min-width:0}
+.wk{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;margin-top:4px;border-radius:12px;border:1px solid var(--lime);color:var(--lime);text-decoration:none;font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.dtag{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.dtag .badge{background:var(--c,var(--lime));flex:none}
+.dname{font-size:34px;font-weight:800}
+.ddesc{margin:0;font-size:17px;color:#d9dccf}
+.dt{width:100%;border-collapse:collapse;font-size:15px}
+.rch{display:inline-flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.rch span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.rch i{width:10px;height:10px;border-radius:50%;background:var(--r)}
+.dt td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}.dt td:last-child{text-align:right;font-weight:700;padding-left:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--s1);padding:0 10px;font-size:14px;font-weight:600}
+.links button:hover{border-color:var(--lime)}
+.wsum{display:flex;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:12px}
+.wsum b{display:block;font:800 24px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+</style>
+<div class="layer" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="bg" data-close="sheet"></div><div class="pn"><header><button class="ib" type="button" id="sh-bk" aria-label="Back" hidden>‹</button><h2 id="sh-t"></h2><button class="ib" type="button" data-close="sheet" aria-label="Close">×</button></header><div class="sc" id="sh-b"></div></div></div>
+<div class="layer" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-t"><div class="bg" data-close="detail"></div><div class="pn"><header><button class="ib" type="button" id="d-bk" aria-label="Back">‹</button><h2 id="d-t">Item</h2><button class="ib" type="button" data-close="detail" aria-label="Close">×</button></header><div class="sc" id="d-b"></div></div></div>
+<div class="layer" id="act" role="dialog" aria-modal="true" aria-labelledby="a-t"><div class="bg" data-close="act"></div><div class="pn" style="max-width:520px"><header><h2 id="a-t"></h2><button class="ib" type="button" data-close="act" aria-label="Close">×</button></header><div class="sc" id="a-b"></div></div></div>
+<div class="toast" id="toast" role="status"><span id="toast-t"></span><button type="button" id="undo">Undo</button></div>
+
+<script>
+{
+const ZONES=[
+ {n:'Perimeter',d:1,s:'5 teams of 3',sc:'per',t:'Starter zone on the colony outskirts with spread-out fights – great for learning. Since Symbiosis it is overgrown with fungus: bigger, with new spots, environmental hazards and a new weather event.',tip:'Perfect for contracts and for trying out new shells.'},
+ {n:'Dire Marsh',d:2,s:'6 teams of 3',sc:'marsh',t:'Swampland around the mysterious Anomaly. Some buildings link up through underground tunnels – lots of PvP and frequent third parties. Has a night variant since Season 2.',tip:'Better farming than Perimeter, but fewer breathers.'},
+ {n:'Night Marsh',d:2,s:'Dire Marsh layout',sc:'night',t:'Dire Marsh as a zone condition after dark: same labs, growing halls and processing buildings, but low light changes how you move and spot enemies.',tip:'Thermal and Darksight optics earn their slot here.'},
+ {n:'Outpost',d:3,s:'3–4 teams of 3',sc:'out',t:'Smaller and very vertical, built around a structure called the Pinwheel. Much tougher than the first two zones.',tip:'Go in with good gear and a coordinated crew.'},
+ {n:'Cryo Archive',d:4,s:'crew only',sc:'cryo',t:'Endgame aboard the UESC Marathon: raid-like, with security puzzles and sealed cryo vaults. At launch it was weekend-only and not playable solo.',tip:'Prep during the week, dive in on the weekend.'}];
+const MODES=[
+ {n:'Extraction',c:'#c9f23a',t:'The core loop: drop in, loot, finish contracts, get out. Die and you lose what you carried.'},
+ {n:'Expedition (PvE)',c:'#7fd3ff',t:'Permanent co-op roguelite mode made of linked runs. Two runs in a row unlock a Challenge Run; cash out or push on for more.'},
+ {n:'Deathmatch (Beta)',c:'#ff8f7a',t:'3v3 with no gear loss; first team to 25 eliminations wins. Unlimited respawns, 8 fixed loadouts, 3 maps.'},
+ {n:'LIMBO',c:'#c3a6ff',t:'CyberAcme hangout between runs, with a shooting range and a dueling pit for testing builds.'}];
+const SHELLS=[
+ {n:'Destroyer',r:'Frontline',c:'#ff9d6c',v:0,say:'First one in, last one out of the fight.',roles:['front','dmg'],p:['Search and Destroy','Keeping fire on enemies launches homing missiles that pin targets in place.'],ta:['Riot Barricade','Toggleable energy shield; blocks damage but drains ability energy.'],tr:[['Thruster','Forward booster burst while airborne.'],['Tactical Sprint','Faster sprint at the cost of more heat.']]},
+ {n:'Vandal',r:'Mobility',c:'#b89bff',v:1,say:'Jumps, slides and is already gone.',roles:['mob','dmg'],p:['Amplify','Supercharges movement: no cooldown on mobility, less heat, more speed.'],ta:['Disrupt Cannon','Arm cannon knocks enemies back; stronger when overcharged.'],tr:[['Microjets','Mid-air double jump (costs heat).'],['Power Slide','Longer, faster slide.']]},
+ {n:'Recon',r:'Intel',c:'#6cc9ff',v:2,say:'Always knows where everyone is.',roles:['intel'],p:['Echo Pulse','Reveals nearby enemies.'],ta:['Tracker Drone','Micro-bot hunts targets, explodes and overheats them.'],tr:[['Interrogation','Warns you when you get pinged; downing a Runner marks their crew.'],['Stalker Protocol','Enemies with broken shields leave a holo trail.']]},
+ {n:'Assassin',r:'Stealth',c:'#7c8cff',v:3,say:'Smoke, camo, surprise.',roles:['stealth','dmg'],p:['Smoke Screen','Smoke disc lays a vision-blocking wall in front of you.'],ta:['Active Camo','Invisibility; fast movement, shooting or abilities briefly break it.'],tr:[['Shadow Dive','Slamming a smoke disc down from the air creates a smoke field.'],['Shroud','Invisible inside smoke and briefly after leaving it.']]},
+ {n:'Triage',r:'Healing',c:'#ff8fc0',v:1,say:'Keeps the crew alive.',roles:['heal'],p:['Reboot+','Defibrillator: revives crew or EMP-stuns enemies.'],ta:['Med-Drone','Latches onto a crewmate, restores health/shields and stops bleed-out.'],tr:[['Shareware.EXE','Medical consumables also benefit the linked crewmate.'],['Battery Overcharge','More weapon output for more heat; volt weapons EMP on shield break.']]},
+ {n:'Thief',r:'Loot',c:'#ffd34d',v:2,say:'Smells good loot through walls.',roles:['loot','mob'],p:['Pickpocket Drone','Pilotable drone that steals valuables, grabs loot and opens doors.'],ta:['Grapple Device','Grapple that pulls you to the target point.'],tr:[['X-Ray Visor','Shows containers through walls, colored by their best item.'],['The Finer Things','Better handling and grapple recharge the more you carry.']]},
+ {n:'Bishop',r:'Melee',neu:1,c:'#ee7bff',v:0,say:'Fast, precise, from above.',roles:['dmg','mob'],p:['Zenith Blade','Right arm becomes a blade; charging adds reach and damage.'],ta:['Hack Kunai','Electrified kunai that applies Hack.'],tr:[['Skewer','Quick blade thrust with extra damage and lunge range.'],['Vertical Launch','Launches you upward; more accurate and stable in the air.']]},
+ {n:'Sentinel',r:'Defense',c:'#5fd6b5',v:2,say:'Holds ground and protects the crew.',roles:['front','intel'],p:['Defender System','Deploys a laser platform that shoots down grenades and missiles and improves nearby crew weapon handling. Limited charges.'],ta:['Snare Mine','Thrown proximity mine that scatters submunitions and pins enemies.'],tr:[['Castle Doctrine','More resistance after splash damage; faster close-range weapon handling when surrounded.'],['Prey Tracker','Short-range motion tracker that shows moving targets on radar.']]},
+ {n:'Rook',r:'Solo',c:'#a7b3a5',v:3,say:'Chill solo looting without much risk.',roles:['stealth'],p:['—','No Prime ability.'],ta:['Blend In','Mingles with UESC units to slip past strongholds unnoticed.'],tr:[['Low Stakes','Barely any abilities and easy to beat – but you keep your rewards. New: Backup Drive inventory.']]}];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Original robot avatars: same base body, visor variant and colour per shell */
+const HEADS={
+ Destroyer:{h:'M30 30h60l9 13v29l-11 13H32L21 72V43z',v:'<rect x="30" y="50" width="60" height="9" rx="2"/>',g:'<rect x="34" y="53" width="18" height="3" rx="1.5"/>',x:'<path d="M6 120l5-24 24-10h50l24 10 5 24z" fill="#0f0f12"/><path d="M11 98l22-9 3 8-24 8z M109 98l-22-9-3 8 24 8z" fill="var(--hc)"/>'},
+ Vandal:{h:'M60 20l31 17v29l-12 19H41L29 66V37z',v:'<circle cx="47" cy="55" r="8"/><circle cx="73" cy="55" r="8"/>',g:'<circle cx="47" cy="55" r="3"/><circle cx="73" cy="55" r="3"/>',x:'<path d="M30 40L13 28l5 21z M90 40l17-12-5 21z" fill="var(--hc)"/>'},
+ Recon:{h:'M31 84V54a29 29 0 0 1 58 0v30z',v:'<circle cx="60" cy="57" r="15"/>',g:'<circle cx="60" cy="57" r="6"/><circle cx="60" cy="57" r="10" fill="none" stroke="var(--hc)" stroke-width="1.5"/>',x:'<path d="M78 30l12-16" stroke="#0f0f12" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="12" r="6" fill="var(--hc)" stroke="#0f0f12" stroke-width="2.5"/>'},
+ Assassin:{h:'M60 16l33 39-8 31H35l-8-31z',v:'<path d="M40 52l20 11 20-11-3 8-17 9-17-9z"/>',g:'<path d="M46 56l14 7 14-7-2 3-12 6-12-6z"/>',x:'<path d="M60 16l33 39-4 2L60 23 31 57l-4-2z" fill="#0f0f12" opacity=".55"/>'},
+ Triage:{h:'M34 50a26 26 0 0 1 52 0v12a26 26 0 0 1-52 0z',v:'<rect x="36" y="49" width="48" height="13" rx="6.5"/>',g:'<rect x="54" y="51" width="12" height="9" rx="2"/>',x:'<path d="M40 20q20-13 40 0" fill="none" stroke="var(--hc)" stroke-width="4" stroke-linecap="round"/>'},
+ Thief:{h:'M35 42q0-16 25-16t25 16v42H35z',v:'<rect x="38" y="50" width="18" height="12" rx="5"/><rect x="64" y="50" width="18" height="12" rx="5"/>',g:'<rect x="42" y="53" width="6" height="5" rx="2"/><rect x="68" y="53" width="6" height="5" rx="2"/>',x:'<path d="M27 42h66v7H27z" fill="#0f0f12"/><path d="M56 54h8v4h-8z" fill="#0f0f12"/>'},
+ Bishop:{h:'M60 10l15 19v57H45V29z',v:'<rect x="56.5" y="36" width="7" height="32" rx="3.5"/>',g:'<rect x="58.5" y="40" width="3" height="12" rx="1.5"/>',x:'<path d="M45 40l-14 9v31l14 5z M75 40l14 9v31l-14 5z" fill="var(--hc)"/>'},
+ Sentinel:{h:'M60 20l29 15v35L60 87 31 70V35z',v:'<rect x="39" y="47" width="42" height="16" rx="2"/>',g:'<path d="M46 47v16M53 47v16M60 47v16M67 47v16M74 47v16" stroke="var(--hc)" stroke-width="1.6"/>',x:'<path d="M60 20l29 15-4 3-25-13-25 13-4-3z" fill="#0f0f12" opacity=".5"/>'},
+ Rook:{h:'M34 32q0-4 4-4h44q4 0 4 4v48q0 4-4 4H38q-4 0-4-4z',v:'<rect x="40" y="48" width="40" height="12" rx="3"/>',g:'<rect x="46" y="51" width="7" height="6" rx="1"/><rect x="67" y="51" width="7" height="6" rx="1"/>',x:'<path d="M44 28v-6h8v6M68 28v-6h8v6" fill="#0f0f12"/>'}};
+function avatar(s,wide){
+ const pk='shells:'+slug(s.n);if(typeof PIC!=='undefined'&&PIC.has(pk))return `<img src="${PIC.get(pk)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
+ const id='a'+(uid++),H=HEADS[s.n]||HEADS.Rook,w=wide?320:120,hh=wide?200:120;
+ const ch=`<g style="--hc:${s.c}">
+  <path d="M10 120q3-24 25-31h50q22 7 25 31z" fill="#16161a"/><path d="M10 120q3-24 25-31h8q-14 9-16 31z" fill="#26262c"/>
+  <path d="M41 89h38l-5 9H46z" fill="${s.c}"/><rect x="52" y="78" width="16" height="13" fill="#2c2c33"/>
+  ${H.x.includes('M6 120')?H.x:''}
+  <ellipse cx="60" cy="90" rx="28" ry="5" fill="#000" opacity=".35"/>
+  <clipPath id="${id}c"><path d="${H.h}"/></clipPath>
+  <path d="${H.h}" fill="#efeee8"/>
+  <g clip-path="url(#${id}c)"><path d="M64 0h70v130H34z" fill="#000" opacity=".2"/><path d="M0 0h120v26H0z" fill="#fff" opacity=".35"/></g>
+  <path d="${H.h}" fill="none" stroke="#0f0f12" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#0f0f12">${H.v}</g><g fill="${s.c}">${H.g}</g>
+  ${H.x.includes('M6 120')?'':H.x}</g>`;
+ const pat=`<pattern id="${id}d" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#0f0f12"/></pattern>`;
+ if(!wide)return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>${pat}</defs><rect width="120" height="120" fill="${s.c}"/><rect width="120" height="120" fill="url(#${id}d)" opacity=".16"/><circle cx="60" cy="56" r="40" fill="#0f0f12" opacity=".12"/>${ch}</svg>`;
+ return `<svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${pat}</defs><rect width="${w}" height="${hh}" fill="${s.c}"/>
+ <rect width="${w}" height="${hh}" fill="url(#${id}d)" opacity=".14"/>
+ <circle cx="228" cy="92" r="86" fill="none" stroke="#0f0f12" stroke-width="1.5" opacity=".35"/><circle cx="228" cy="92" r="64" fill="#0f0f12" opacity=".1"/>
+ <path d="M228 0v200M120 92h200" stroke="#0f0f12" stroke-width="1" opacity=".25"/>
+ <g fill="#0f0f12" opacity=".8"><rect x="16" y="${hh-22}" width="3" height="10"/><rect x="21" y="${hh-22}" width="1.5" height="10"/><rect x="25" y="${hh-22}" width="4" height="10"/><rect x="31" y="${hh-22}" width="1.5" height="10"/><rect x="35" y="${hh-22}" width="2.5" height="10"/></g>
+ <path d="M0 ${hh-6}h${w}" stroke="#0f0f12" stroke-width="12" stroke-dasharray="14 10" opacity=".9"/>
+ <g transform="translate(152 22) scale(1.45)">${ch}</g></svg>`}
+
+/* Original zone landscapes */
+const SCN={
+ per:`<defs><linearGradient id="zp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed1c0"/><stop offset="1" stop-color="#f3e9a8"/></linearGradient></defs><rect width="320" height="200" fill="url(#zp)"/><circle cx="250" cy="60" r="26" fill="#fff6c9"/><path d="M0 130C60 105 120 120 180 108S280 100 320 112V200H0Z" fill="#79b58d"/><path d="M0 160C70 142 150 160 220 148S300 142 320 150V200H0Z" fill="#4d8b70"/><g fill="#f4a6c8"><ellipse cx="60" cy="150" rx="20" ry="8"/><ellipse cx="92" cy="160" rx="12" ry="5"/><ellipse cx="230" cy="146" rx="16" ry="6"/></g><g stroke="#efe5c8" stroke-width="4" stroke-linecap="round"><path d="M60 150v22M92 160v14M230 146v18"/></g><path d="M140 112v-44M132 76h16M136 90h8" stroke="#2f5a4d" stroke-width="3"/><circle cx="140" cy="66" r="3" fill="#c9f23a"/>`,
+ marsh:`<defs><linearGradient id="zm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4f5c"/><stop offset="1" stop-color="#7fae9f"/></linearGradient><radialGradient id="zma"><stop offset="0" stop-color="#e5c8ff"/><stop offset=".5" stop-color="#b48cff" stop-opacity=".6"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="url(#zm)"/><circle cx="200" cy="90" r="60" fill="url(#zma)"/><circle cx="200" cy="90" r="12" fill="#f3e6ff"/><ellipse cx="200" cy="90" rx="34" ry="8" fill="none" stroke="#f3e6ff" stroke-width="2" opacity=".7"/><path d="M0 128h320v72H0z" fill="#3d6d66"/><g stroke="#9fd0c0" stroke-width="2" opacity=".5"><path d="M20 146h60M120 160h80M220 150h70M60 176h90"/></g><g stroke="#1f3b38" stroke-width="3" stroke-linecap="round"><path d="M30 130v-34M38 130v-24M46 130v-40M270 130v-30M280 130v-44M290 130v-22"/></g><rect x="90" y="96" width="44" height="32" rx="4" fill="#1f3b38"/><rect x="98" y="104" width="10" height="8" fill="#c9f23a" opacity=".7"/>`,
+ out:`<defs><linearGradient id="zo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a072"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs><rect width="320" height="200" fill="url(#zo)"/><circle cx="70" cy="70" r="22" fill="#fff1cf"/><path d="M0 150C80 136 160 150 320 138V200H0Z" fill="#b5694f"/><rect x="150" y="54" width="22" height="100" fill="#5a3a34"/><g transform="translate(161 54)" fill="#ffd9a0" stroke="#5a3a34" stroke-width="2"><path d="M0 0L-40-8-36 4z"/><path d="M0 0L34-26 26-30z"/><path d="M0 0L8 40 18 34z" opacity=".9"/></g><circle cx="161" cy="54" r="5" fill="#5a3a34"/><rect x="120" y="100" width="82" height="8" rx="2" fill="#5a3a34"/><rect x="200" y="122" width="60" height="8" rx="2" fill="#5a3a34"/><rect x="60" y="118" width="50" height="34" fill="#7a4a3e"/><path d="M0 176C100 166 200 178 320 168V200H0Z" fill="#7e4638"/>`,
+ cryo:`<defs><linearGradient id="zc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1d3a"/><stop offset="1" stop-color="#3a5c8f"/></linearGradient></defs><rect width="320" height="200" fill="url(#zc)"/><g fill="#fff"><circle cx="30" cy="30" r="1.4"/><circle cx="90" cy="18" r="1"/><circle cx="150" cy="40" r="1.6"/><circle cx="290" cy="26" r="1.2"/><circle cx="240" cy="60" r="1"/></g><path d="M40 84h200l30 12-30 12H40l-14-12z" fill="#c7d6ee"/><path d="M40 96h230" stroke="#7f9bc6" stroke-width="2"/><g fill="#7fd3ff"><rect x="70" y="90" width="10" height="4"/><rect x="110" y="90" width="10" height="4"/><rect x="150" y="90" width="10" height="4"/><rect x="190" y="90" width="10" height="4"/></g><g fill="#dff3ff" opacity=".9"><path d="M20 200l18-60 18 60z"/><path d="M60 200l12-40 12 40z"/><path d="M250 200l16-54 16 54z"/><path d="M290 200l10-34 10 34z"/></g><path d="M0 188h320v12H0z" fill="#bfe6ff"/>`};
+SCN.night=SCN.marsh.replace('#2c4f5c','#070b1a').replace('#7fae9f','#1d3340').replace('#e5c8ff','#9fe0ff').replace(/#b48cff/g,'#3f7dff')+'<g fill="#fff"><circle cx="40" cy="26" r="1.3"/><circle cx="96" cy="14" r="1"/><circle cx="150" cy="34" r="1.2"/><circle cx="286" cy="20" r="1.4"/></g><circle cx="60" cy="40" r="14" fill="#dfe8ff"/><circle cx="66" cy="36" r="12" fill="#070b1a"/>';
+const scene=(k,ov)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[k].replace(/id="(z\w+)"/g,`id="$1${ov}"`).replace(/url\(#(z\w+)\)/g,`url(#$1${ov})`)}<rect width="320" height="200" fill="url(#zfade${ov})"/><defs><linearGradient id="zfade${ov}" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs></svg>`;
+
+const shellOf=n=>SHELLS.find(s=>s.n===n)||SHELLS[SHELLS.length-1];
+
+let uid=0;
+const RAR=[['Standard','#a3a69b'],['Enhanced','#3fd16b'],['Deluxe','#3a9bff'],['Superior','#a56bff'],['Prestige','#ffc21a'],['Contraband','#ff4d6d']];
+const RL={S:0,E:1,D:2,U:3,P:4,C:5};
+const SAL=[["Unstable Biomass", "S", 10, "Plant / Chempack / Biostrip"], ["Unstable Diode", "S", 10, "Drive / Circuit"], ["Unstable Gel", "S", 10, "Resin / Node"], ["Unstable Gunmetal", "S", 10, "Filament / Rod / Wire"], ["Unstable Lead", "S", 10, "Compound / Lens"], ["Weapon Parts", "S", 10, ""], ["Data Card", "S", null, ""], ["Altered Wire", "E", 50, "Wire"], ["Plasma Filament", "E", 50, "Filament"], ["Deimosite Rods", "E", 50, "Rod"], ["Dermachem Pack", "E", 50, "Chempack"], ["Drone Node", "E", 50, "Node"], ["Drone Resin", "E", 50, "Resin"], ["Dynamic Compounds", "E", 50, "Compound"], ["Fractal Circuit", "E", 50, "Circuit"], ["Nanocomposites", "E", 50, ""], ["Reclaimed Biostripping", "E", 50, "Biostrip"], ["Sparkleaf", "E", 50, "Plant"], ["Surveillance Lens", "E", 50, "Lens"], ["Epoxy Resin", "E", 30, "Resin"], ["Aluminum Rods", "E", 10, "Rod"], ["Basic Xerogel", "E", 10, ""], ["Carbon Wire", "E", 10, "Wire"], ["Hydrocarbon Rubber", "E", 10, ""], ["Plastic Filament", "E", 10, "Filament"], ["Putty Explosive", "E", 10, ""], ["Storage Drive", "E", 10, "Drive"], ["Amygdala Drive", "D", 300, "Drive"], ["Anomalous Wire", "D", 300, "Wire"], ["Biomata Node", "D", 300, "Node"], ["Biomata Resin", "D", 300, "Resin"], ["Cetinite Rods", "D", 300, "Rod"], ["Dynamic Lens", "D", 300, "Lens"], ["Lab Xerogel", "D", null, ""], ["Nanozymes", "D", null, ""], ["Neurochem Pack", "D", 300, "Chempack"], ["Paradox Circuit", "D", 300, "Circuit"], ["Polymer Wire", "D", null, "Wire"], ["Steel Rods", "D", null, "Rod"], ["Sterilized Biostripping", "D", 300, "Biostrip"], ["Tachyon Filament", "D", 300, "Filament"], ["Tarax Seed", "D", 300, "Plant"], ["Thoughtwave Lens", "D", null, "Lens"], ["UESC Obedience Matrix", "D", 300, ""], ["Volatile Compounds", "D", 300, "Compound"], ["Ballistic Turbine", "U", 1000, "Rod / Compound"], ["Biofilament", "U", 1000, "Filament"], ["Biolens Seed", "U", 1000, ""], ["Coherence Drive", "U", 1000, "Drive"], ["Combat Xerogel", "U", null, ""], ["Enzyme Replicator", "U", 1000, ""], ["Liquid Explosive", "U", 1000, ""], ["Neural Insulation", "U", 1000, ""], ["Papaver Bloom", "U", 1000, "Plant"], ["Predictive Framework", "U", 1000, "Drive / Wire"], ["Reflex Coil", "U", 1000, "Filament / Resin"], ["Shell ID", "U", 1000, ""], ["Alien Alloy", "P", 2500, ""], ["Biogenic Alloy", "P", 2500, ""], ["Hazard Capsule", "P", 2500, ""], ["Synapse Cube", "P", 2500, ""], ["Compiler Ganglion", "C", 8000, ""]];
+const VAL=[["Generic Records", "S", 10, "Valuable", ""], ["Subdermal Listener", "S", 20, "Valuable", ""], ["Rations Certificate", "S", 30, "Valuable", ""], ["Genetic Records", "S", 60, "Valuable", ""], ["Cyberspinal Fluid", "E", 180, "Valuable", ""], ["Broken Alarm System", "D", 550, "Valuable", ""], ["Anchorite Provisions", "D", 1100, "Valuable", ""], ["Archival PSAs", "D", 1100, "Valuable", ""], ["B. Strauss, On AI", "D", 1100, "Valuable", ""], ["Biosynthetic Pet Prototype", "D", 1100, "Valuable", ""], ["Class B Anomalous Material", "D", 1100, "Valuable", ""], ["Confiscated Colonial Folklore", "D", 1100, "Valuable", ""], ["Cryoprotectant", "D", 1100, "Valuable", ""], ["Drinkable Cheeseburger", "D", 1100, "Valuable", ""], ["Grievance Log Record", "D", 1100, "Valuable", ""], ["History For Young Readers", "D", 1100, "Valuable", ""], ["Mission Documents", "D", 1100, "Valuable", ""], ["Personal Log: General Reed", "D", 1100, "Valuable", ""], ["Premium Tick Milk", "D", 1100, "Valuable", ""], ["Shrink-Wrapped Bonsai", "D", 1100, "Valuable", ""], ["Strauss's Journal", "D", 1100, "Valuable", ""], ["Surveillance Recordings", "D", 1100, "Valuable", ""], ["Survey Drone Cartridge", "D", 1100, "Valuable", ""], ["UESC Marathon Model", "D", 1100, "Valuable", ""], ["UESC Security Reports", "D", 1100, "Valuable", ""], ["Welcome Package", "D", 1100, "Valuable", ""], ["Archived Legal Records", "U", 4000, "Valuable", ""], ["Cerebral Record", "U", 4000, "Valuable", ""], ["Emotional Support Plushie", "U", 4000, "Valuable", ""], ["Encrypted Communique", "U", 4000, "Valuable", ""], ["Expedition Manifest", "U", 4000, "Valuable", ""], ["Personal Log: Isaak Kuzmin", "U", 4000, "Valuable", ""], ["Personal Log: Pike, U.", "U", 4000, "Valuable", ""], ["Shared Nightmare Phenomenology", "U", 4000, "Valuable", ""], ["Truthworm.exe", "U", 4000, "Valuable", ""], ["UESC Tactical Records", "U", 4000, "Valuable", ""], ["Weaveworm Stasis Knot", "U", 4000, "Valuable", ""], ["Xenobiopsy", "U", 4000, "Valuable", ""], ["Arachne Death Hymns", "P", 12000, "Valuable", ""], ["Corrupted Personal Log", "P", 12000, "Valuable", ""], ["Damaged UESC Helmet", "P", 12000, "Valuable", ""], ["The Severed Twins", "P", 12000, "Valuable", ""], ["Unknown Reverie", "P", 12000, "Valuable", ""], ["Compiler Trace", "C", 40000, "Valuable", ""], ["Commendation Generator", "", 250, "Trinket", "Gives CyberAcme commendations when you exfil \u2013 more if you run solo or as Rook."], ["Commissary Pass", "U", 2000, "Trinket", "Food-type valuables pay out more credits when you exfil."], ["Shield Harvester", "P", 5000, "Trinket", "Runner kills during the run earn you a shield implant on exfil; more kills, rarer implant."], ["Arachne Favor", "C", 10000, "Trinket", "Arachne reputation on exfil."], ["MIDA Favor", "C", 10000, "Trinket", "MIDA reputation on exfil."], ["NuCaloric Favor", "C", 10000, "Trinket", "NuCaloric reputation on exfil."], ["Traxus Favor", "C", 10000, "Trinket", "Traxus reputation on exfil."], ["Card Fraud", "C", 10000, "Trinket", "Data cards you find are worth more."], ["Durandal Snippet", "C", 10000, "Trinket", "Creates a random key template on exfil."], ["Mod Delivery Reroute", "C", 10000, "Trinket", "Gives a mod for your equipped weapons on exfil."], ["Pollen Refiner", "C", 10000, "Trinket", "Gives a Self-Revive on exfil."]];
+
+const TIERS={"mods": {"Far Reach Optic": "EDU", "Midsight Optic": "EDU", "Shortwave Scout Optic": "EDU", "Thermal Optic": "EDU", "Twinscope Optic": "EDU", "Oracle Lens": "EDU", "Charge-Coupled Optic": "P", "Lever Overhaul Interface": "P", "Q-Tap Regen Optic": "P", "Ironhold Barrel": "EDU", "Nano-Suppressor": "EDU", "Weighted Barrel": "EDU", "Precision Barrel": "EDU", "Suppression Muzzle": "P", "Impulse Brake": "EDU", "Tru-shot Barrel": "EDU", "Steady Barrel": "EDU", "Pinpoint Barrel": "EDU", "Flechette Split Action": "P", "Triple Barrel": "P", "Lockout Muzzle Brake": "P", "MIPS Slug Converter": "P", "Outland Suppressor": "P", "Sonar Shot": "P", "Accu-point Dampener": "EDU", "Hi-Focus Dampener": "EDU", "Hipshot Dampener": "EDU", "Overcharge Lens": "P", "Quickfire Barrel": "EDU", "Drum Mag": "EDU", "Hollow-Case Rounds": "EDU", "Reloader Mag": "EDU", "Steady Rounds": "EDU", "Extended Feather Mag": "EDU", "Scope Linked Magazine": "P", "Combat Mag": "EDU", "Hi-Cap Mag": "EDU", "Tapered Heatsink": "EDU", "Adaptive Mag": "P", "Interval Mag": "P", "Stopping Mag": "P", "Rodeo Mag": "P", "Adrenal Feedback Rounds": "P", "Infinity Belt": "P", "Impact Shockwave": "P", "Turbo Belt": "EDU", "Cloudfeather Chamber": "EDU", "Null-Grav Chamber": "EDU", "Turbo Chamber": "EDU", "Thermal Surge Battery": "P", "Air-cooled Chamber": "EDU", "Overclocked Delimiter": "P", "Combat Grip": "EDU", "Speed Scout Grip": "EDU", "Vigilant Grip": "EDU", "Full-Auto Selector": "P", "Control Shield": "EDU", "Balanced Shield": "EDU", "Duelist Shield": "EDU", "Circuit Shield": "P", "Overclocked Shield": "P", "Cold Vigilance Scope": "EDU", "Rangefinder Optic": "EDU", "SP-Scope III": "U", "Neuro-Optic Lens": "EDU", "Accu-Sight Optic": "EDU", "Darksight Optic": "DU", "Optic 1.4X I": "E", "Optic 1.4X II": "D", "Optic 1.4X III": "U", "Rangefinder Optic 1.3X II": "D", "Darksight Holo": "DU", "Clear-Eyed Lens": "EDU", "Ironhold Choke": "EDU", "Precision Choke": "EDU", "Feather Mag": "EDU", "Stabilizing Mag": "EDU", "Kingmaker Mag": "P", "Extra Mag III": "U", "Hi-Cap Heatsink": "EDU", "Compression Chamber": "EDU", "Mega Drive": "EDU", "Turbo Drive": "EDU", "Balanced Payload": "EDU", "Balanced Belt": "EDU", "Mega Belt": "EDU", "Snapshot Grip": "EDU", "Guarded Grip": "EDU", "Quickdraw Grip": "EDU", "Foundation Shield": "EDU", "Stabilizing Generator": "EDU", "Turbo Generator": "EDU", "Tuned Generator": "EDU", "Overclocked Generator": "P", "Rangefinder Lens": "EDU", "Darksight Lens": "DU", "Duelist Lens": "EDU", "Vigilant Lens": "EDU", "BFM": "EDU", "Hi-Speed Mag": "EDU", "Flechette Drum": "P", "Darksight Scope": "DU", "Hi-Zoom Optic": "EDU", "Suppression Dampener": "EDU", "Long-Range Barrel": "EDU", "Hipshot Grip": "EDU", "Balanced Mag": "EDU", "Steady Mag": "EDU", "Hi-Cap Chamber": "EDU", "Hi-Velocity Payload": "EDU", "Extra Mag I": "E", "Outlaw Legacy": "P", "Cantilever Stock": "EDU", "Versatile Stock": "EDU", "Daredevil Stock": "P", "Pistol Scope": "P", "Ghost Barrel": "P", "Ram-Page Mag": "P", "Extra Mag II": "D", "Compartmental Mag I": "E", "Compartmental Mag II": "D", "Compartmental Mag III": "U", "Slick Mag I": "E", "Slick Mag II": "D", "Slick Mag III": "U", "Fastload Mag I": "E", "Fastload Mag II": "D", "Fastload Mag III": "U", "Accu-Point Barrel": "EDU", "Rocksteady Barrel": "EDU", "Stabilizing Barrel": "EDU", "Cloudfeather Belt": "EDU", "Rangefinder Optic 1.3X I": "E", "Sturdy Brace Grip": "EDU", "Ergonomic Grip": "E", "Weighted Grip": "D", "Precision Grip": "U", "Farshot Barrel": "EDU", "Vital Intel": "P"}, "chips": {"Clarity": "D", "*": "U", "Afterburner": "E", "Alarmist": "U", "Alternating Current": "E", "Background Process": "S", "Battle Runner": "E", "Bits Per Second": "E", "Blue Blood": "U", "Bounty Hunter": "S", "Brain Freeze": "U", "Buffer Overflow": "U", "Chaos Theory": "S", "Circuit Tracers": "U", "Cloudborn": "S", "Endless Runner": "S", "Exterminator": "U", "Eyes On Fire": "S", "Five Finger Discount": "E", "Flash Draw": "U", "Ghillie Suit": "U", "Heatsink": "S", "Insomniac": "E", "Insurance Plan": "S", "Insurrection": "S", "Keen Scout": "E", "Keyboard Warrior": "E", "Last Resort": "E", "Motionsense": "E", "Opportunist": "S", "Optimal Prime": "S", "Ornithologist": "S", "Punishment": "U", "Refocuser": "U", "Reverse Card": "U", "Rocket Start": "S", "Rorschach Test": "U", "Scrapyard": "U", "See Ya": "U", "Slip Protocol": "S", "Stack Overflow": "S", "Sucker Punch": "S", "Swarm Directive": "D", "Testament": "U", "Torch Bug": "S", "Trigger Discipline": "S", "Urgent Care": "U", "Mini Jammer": "E", "Exit Buddy": "D"}, "shields": {"Protector V1": "E", "Protector V2": "D", "Protector V3": "U", "Reinforced Shields V1": "E", "Reinforced Shields V2": "P", "Volt Resistance V1": "E", "Kinetic Resistance V2": "D", "Spectre Armor": "P", "Volt Resistance V2": "D", "Firewall V1": "S", "Firewall V2": "E", "Firewall V3": "D"}, "equipment": {"Smoke Grenade": "S", "Frost Mine": "E", "Flechette Grenade": "E", "Frag Grenade": "E", "Chem Grenade": "D", "EMP Grenade": "D", "Ammo Crate": "S", "Signal Jammer": "E", "Enhanced Ammo Crate": "E", "Advanced Ammo Crate": "D", "Bubble Shield": "U", "Claymore Mine": "S", "Heat Grenade": "E", "Proximity Sensor": "E", "Trap Pack": "E", "Hack Grenade": "E", "Vector Grenade": "E", "Advanced Medical Crate": "D", "Superior Medical Crate": "U"}};
+const tiersOf=(cat,n)=>{const t=TIERS[cat];if(!t)return null;const v=t[n]||t['*'];return v?[...v].map(c=>RL[c]):null};
+const W=[
+ ['V11 Punch','Pistol','Volt Battery','chargeable volt pistol'],['CE Tactical Sidearm','Pistol','Light',''],['Magnum MC','Pistol','Heavy',''],['D54 Battle Pistol','Pistol','','full-auto 3-round bursts'],['Maverick','Pistol','Heavy','revolver',1],
+ ['V22 Volt Thrower','SMG','Volt Battery',''],['BRRT SMG','SMG','Light','5-round burst'],['Bully SMG','SMG','Heavy',''],['Copperhead RF','SMG','Light',''],['KKV-9SD','SMG','','built-in suppressor, very high fire rate'],
+ ['WSTR Combat Shotgun','Shotgun','MIPS','double-barreled'],['Misriah 2442','Shotgun','MIPS',''],['V85 Circuit Breaker','Shotgun','Volt Battery','needs to charge first'],
+ ['Hardline PR','Precision Rifle','Light',''],['Twin Tap HBR','Precision Rifle','Light',''],['Repeater HPR','Precision Rifle','Heavy',''],['V66 Lookout','Precision Rifle','Volt Battery',''],['BR33 Volley Rifle','Precision Rifle','','semi-auto 3-round burst'],['Stryder M1T','Precision Rifle','Light',''],
+ ['Overrun AR','Assault Rifle','Light',''],['M77 Assault Rifle','Assault Rifle','Light','built-in flip scope'],['Impact H-AR','Assault Rifle','Heavy',''],['V75 Scar','Assault Rifle','Volt Battery',''],
+ ['Conquest LMG','Machine Gun','Light',''],['Retaliator LMG','Machine Gun','Light',''],['Demolition HMG','Machine Gun','Heavy',''],
+ ['V00 Zeus RG','Railgun','Volt Cell',''],['Ares RG','Railgun','Volt Cell',''],
+ ['Longshot','Sniper Rifle','MIPS',''],['Outland','Sniper Rifle','MIPS',''],['V99 Channel Rifle','Sniper Rifle','Volt Cell',''],
+ ['V17 Flamethrower','Special','Volt Cell','flamethrower',1],['Biotoxic Disinjector','Special','Hyphatic Gel','Cryo Archive unique, no mod slots'],['Firestorm','Special','Modified MIPS','power weapon that fires incendiary shots – 6 rounds, no reserve ammo',1],['Pfhorrunner','Pistol','Heavy Rounds','gold Magnum MC variant made for Deathmatch',1],['Unforgiven','Pistol','','gold hand cannon made for Deathmatch',1],['Deicide Machine','Railgun','','gold railgun made for Deathmatch',1]];
+const DMNOTE='Gold power weapons lie on the map in Deathmatch. Separately, the first Deathmatch contract of each day can drop one of two Prestige unique weapons – which two, and the exact odds, aren’t officially listed yet.';
+const POWER={Pfhorrunner:{t:'P',type:'Deathmatch power weapon (Magnum MC variant)',fire:'Not listed',mag:'Not listed',src:'Deathmatch – gold pickup on the Data Wall map (Perimeter)',exfil:DMNOTE},Unforgiven:{t:'P',type:'Deathmatch power weapon (hand cannon)',fire:'Not listed',mag:'Not listed',src:'Deathmatch – gold pickup on Complex (Dire Marsh) and Dormitories (Outpost)',exfil:DMNOTE},'Deicide Machine':{t:'P',type:'Deathmatch power weapon (railgun)',fire:'Not listed',mag:'Not listed',src:'Deathmatch – gold pickup on Complex (Dire Marsh)',exfil:DMNOTE},Firestorm:{type:'Power weapon',fire:'Single shot',mag:'6 rounds, no reserve',src:'Ordnance Heist event and Supply Drops after the event',exfil:'Can’t be extracted – turns into credits when you exfil'}};
+const UNQ={"DRRVISH": {"base": "BRRT SMG", "t": "P", "mods": "Endless Runner, Shortwave Scout Optic, Flechette Split Action", "src": "Vault 6 (formerly Vault 1)", "d": "BRRT with an extended magazine."}, "V99 WATCHTOWER": {"base": "V99 Channel Rifle", "t": "P", "mods": "Keyboard Warrior, Hi-Cap Heatsink, Charge-Coupled Optic, Accu-Point Barrel", "src": "Vault 2", "d": "V99 that equips and scopes in much faster."}, "SALT WAGES": {"base": "Conquest LMG", "t": "P", "mods": "Five Finger Discount, Infinity Belt, Accu-Sight Lens, Duelist Shield", "src": "Vault 1 (formerly Vault 3), Cryo Archive", "d": "Conquest tuned for both very low and very high fire rates."}, "V85 FREE-TAIL": {"base": "V85 Circuit Breaker", "t": "P", "mods": "Blue Blood, Overclocked Delimiter, Quickdraw Grip", "src": "Vault 4", "d": "V85 with faster charge and fire rate."}, "M77 OMNIPOSITOR": {"base": "M77 Assault Rifle", "t": "P", "mods": "Swarm Directive, Interval Mag, Speed-Scout Grip", "src": "Vault 5", "d": "M77 with faster fire and a deeper magazine."}, "FIST OF PHOBOS": {"base": "Stryder M1T", "t": "P", "mods": "Afterburner, Vital Intel, Hi-Cap Mag, Farshot Barrel", "src": "Vault 3", "d": "Stryder with a much longer proximity-sensor range."}, "TILT-SHIFT LS": {"base": "Longshot", "t": "U", "mods": "Brain Freeze, Cold-Vigilance Scope, Feather Mag, Steady Barrel", "src": "Pinnacle Strongbox after the Frost Warden (Upper Complex), chance", "d": "Scout-rifle take on the Longshot."}, "BRASS KNUCKLE": {"base": "WSTR Combat Shotgun", "t": "U", "mods": "Quickdraw Grip, Precision Choke (one slot empty)", "src": "", "d": "WSTR built to close the gap and finish fights."}, "INFILTRATOR MC": {"base": "Magnum MC", "t": "D", "mods": "Mini Jammer, Duelist Lens, Nano-Suppressor", "src": "Secured Resource events at Station, chance", "d": "Suppressed Magnum with thermal sight and signal jamming."}, "SIEGE ENGINE LMG": {"base": "Conquest LMG", "t": "D", "mods": "Circuit Tracers, Mega Belt, Rangefinder Optic 1.3X II, Foundation Shield", "src": "Map event", "d": "Conquest set up as a mobile turret \u2013 big magazine, faster fire."}, "WARMONGER RG": {"base": "Ares RG", "t": "D", "mods": "Battle Runner, Balanced Payload, Tuned Generator", "src": "Secured Resource events, chance", "d": "Ares with better hipfire accuracy."}, "V22 CASCADE": {"base": "V22 Volt Thrower", "t": "D", "mods": "Heat Sink, Hi-Cap Chamber, Accu-Point Dampener", "src": "Secured Resource events, chance", "d": "V22 with faster battery regeneration."}, "BR33 VICTORY LAP": {"base": "BR33 Volley Rifle", "t": "D", "mods": "Trigger Discipline, Feather Mag, Hi-Zoom Optic, Tru-Shot Barrel", "src": "Map event", "d": "BR33 tuned to perform under pressure."}, "MACRO LS": {"base": "Longshot", "t": "D", "mods": "Afterburner, Neuro-Optic Lens, Steady Barrel, Feather Mag", "src": "Secured Resource events at Algae Ponds, chance", "d": "Lighter precision-rifle take on the Longshot."}, "FLEXLINE HPR": {"base": "Hardline PR", "t": "D", "mods": "", "src": "", "d": "Hardline with much lower weight."}, "FULL THROTTLE AR": {"base": "Overrun AR", "t": "D", "mods": "", "src": "", "d": "An all-round upgraded Overrun."}, "VIGILANTE LMG": {"base": "Retaliator LMG", "t": "D", "mods": "", "src": "", "d": "Modified Retaliator."}, "MISERY DISCIPLE": {"base": "Misriah 2442", "t": "D", "mods": "Pinpoint Barrel, Snapshot Grip, Compartmental Mag I (one slot empty)", "src": "Secured Resource events at AI Uplink, chance", "d": "Misriah tuned for close quarters."}, "V66 SHEPHARD": {"base": "V66 Lookout", "t": "D", "mods": "Swarm Directive, Hi-Cap Chamber, Rangefinder Optic, Accu-Point Barrel", "src": "Chance drop from Secured Resource events at Quarantine", "d": "V66 Lookout tuned for stronger charge shots."}, "QUICKSIGHT": {"base": "Outland", "t": "U", "mods": "Mini Jammer, Accu-Sight Lens and more (rest not listed in the wiki snippet)", "src": "", "d": "Outland tuned for fast aim-down-sights."}, "FINAL INFERNO": {"base": "V17 Flamethrower", "t": "U", "mods": "Hi-Cap Heatsink, Punishment, Exterminator, Insurrection", "src": "", "d": "V17 with three chips for extra damage against every enemy type."}};
+Object.entries(UNQ).forEach(([n,u])=>{const b=W.find(x=>x[0]===u.base);W.push([n,b[1],b[2],'',0])});
+const RANGE={Pistol:'close',SMG:'close',Shotgun:'close',Special:'close','Assault Rifle':'mid','Machine Gun':'mid','Precision Rifle':'mid',Railgun:'long','Sniper Rifle':'long'};
+/* Mods: name|slot|summary (own words)|compatible weapons (@group or names)|n = new. Sources: Marathon fandom wiki, marathon-guide.com */
+const GRP={AR:['Impact H-AR','M77 Assault Rifle','Overrun AR'],SMG:['BRRT SMG','Bully SMG','Copperhead RF'],PR:['BR33 Volley Rifle','Hardline PR','Repeater HPR','Stryder M1T','Twin Tap HBR'],SN:['Longshot','Outland'],LMG:['Conquest LMG','Demolition HMG','Retaliator LMG'],SG:['Misriah 2442','WSTR Combat Shotgun'],PIS:['CE Tactical Sidearm','Magnum MC'],VB:['V11 Punch','V22 Volt Thrower','V75 Scar'],VC:['V00 Zeus RG','V85 Circuit Breaker','V99 Channel Rifle']};
+const MODS=`Far Reach Optic|Optic|More zoom, tighter ADS aim.|@SMG,Impact H-AR,Overrun AR,V75 Scar,@SN,V99 Channel Rifle
+Midsight Optic|Optic|Medium zoom with tighter ADS aim.|@SMG,Impact H-AR,Overrun AR,V75 Scar
+Shortwave Scout Optic|Optic|Highlights heat signatures.|@SMG,Impact H-AR,Overrun AR,V75 Scar
+Thermal Optic|Optic|Thermal view highlights targets; weaker stats in return.|@SMG,Impact H-AR,Overrun AR,V75 Scar,@PR,V66 Lookout
+Twinscope Optic|Optic|Extra zoom; faster, steadier aiming.|@SMG,Impact H-AR,Overrun AR,V75 Scar
+Oracle Lens|Optic|Quicker ADS; more accurate on the move and when aiming.|@PIS,V11 Punch,KKV-9SD
+Rangefinder Lens|Optic|Laser rangefinder shows the distance to your target; steadier on the move.|@PIS,V11 Punch,KKV-9SD
+Darksight Lens|Optic|Quicker ADS and more aim assist.|@PIS,V11 Punch,KKV-9SD
+Duelist Lens|Optic|More zoom and range.|@PIS,V11 Punch,KKV-9SD
+Vigilant Lens|Optic|Extra zoom, quicker ADS and better moving accuracy.|@PIS,V11 Punch,KKV-9SD
+Cold Vigilance Scope|Optic|Extra zoom with quicker, tighter ADS.|@PR,V66 Lookout
+Rangefinder Optic|Optic|Extra zoom and accuracy.|@PR,V66 Lookout
+Vital Intel|Optic|Custom gold optic for the Stryder M1T: while you aim down sights, a proximity radar switches on as soon as enemies get close.|Stryder M1T
+Lever Overhaul Interface|Optic|Hits in a row make the lever cycle faster; missing loses stacks.|Repeater HPR
+Q-Tap Regen Optic|Optic|Fire a full burst while near death and your health regen kicks in right away.|Twin Tap HBR
+SP-Scope III|Optic|Long-range scope.|@SN
+Neuro-Optic Lens|Optic|A bit more zoom and quicker ADS; lets you toggle zoom levels while aiming.|@SN,V99 Channel Rifle
+Accu-Sight Optic|Optic|More zoom with much quicker, tighter ADS.|@SN,V99 Channel Rifle
+Darksight Optic|Optic|Much tighter ADS aim.|@SN,V99 Channel Rifle,@SMG,Impact H-AR,Overrun AR,V75 Scar
+Charge-Coupled Optic|Optic|The beam charges faster while you keep a target in the reticle.|V99 Channel Rifle
+Optic 1.4X I|Optic|A little more zoom, tighter ADS and moving accuracy.|@LMG
+Optic 1.4X II|Optic|More zoom, tighter ADS and moving accuracy.|@LMG
+Optic 1.4X III|Optic|Much more zoom, tighter ADS and moving accuracy.|@LMG
+Rangefinder Optic 1.3X II|Optic|More zoom, tighter ADS and crouched accuracy.|@LMG
+Darksight Holo|Optic|Tighter, quicker ADS.|@LMG
+Clear-Eyed Lens|Optic|More zoom with quicker, tighter ADS.|@LMG
+Ironhold Barrel|Barrel|Steadier; higher tiers also tighten crouched aim.|@SMG,@PIS,D54 Battle Pistol,Maverick
+Nano-Suppressor|Barrel|Tighter hipfire, quieter shots.|@SMG,@PIS,D54 Battle Pistol
+Weighted Barrel|Barrel|More aim assist; higher tiers also help accuracy on the move.|@SMG,@PIS,D54 Battle Pistol,Maverick
+Precision Barrel|Barrel|Tighter ADS aim, more range, less spread.|@SMG,CE Tactical Sidearm,Magnum MC,D54 Battle Pistol,Maverick
+Suppression Muzzle|Barrel|Older gold mod (silenced shots, scrambled health readout). It is not in the current list of one gold mod per gun, so it can’t be equipped here.|
+Flechette Split Action|Barrel|The whole five-round burst leaves the barrel together as one tight close-range spread.|BRRT SMG
+Triple Barrel|Barrel|Every shot sends out three projectiles side by side.|Copperhead RF
+Impulse Brake|Barrel|Tighter ADS aim, more aim assist.|@PR,@SN
+Steady Barrel|Barrel|Steadier, readies faster, better accuracy on the move.|@PR,@SN
+Farshot Barrel|Barrel|Tighter ADS aim and more range.|@PR,@SN
+Tru-shot Barrel|Barrel|More accurate shots.|@PR,V66 Lookout,Longshot,Outland
+Lockout Muzzle Brake|Barrel|Tighter hipfire spread and calmer recoil up close.|BR33 Volley Rifle
+Outland Suppressor|Barrel|Silences your long shots so targets can’t tell where you are.|Outland
+Sonar Shot|Barrel|Every down or kill sends out a sonar pulse that shows nearby enemies.|V66 Lookout
+Pinpoint Barrel|Barrel|Big boost to stability and range.|@SG
+Ironhold Choke|Barrel|More aim assist and stability.|@SG
+Precision Choke|Barrel|Tighter pellet spread and more range.|@SG
+MIPS Slug Converter|Barrel|Swap from buckshot to a single heavy slug for mid range whenever you want.|WSTR Combat Shotgun
+Accu-point Dampener|Barrel|A little more aim assist and range.|@VB
+Hi-Focus Dampener|Barrel|Tighter ADS aim.|@VB
+Hipshot Dampener|Barrel|Tighter, steadier hipfire.|@VB
+Overcharge Lens|Barrel|Keeping the beam on a target sets off an arc explosion.|V22 Volt Thrower
+Quickfire Barrel|Barrel|Steadier, draws faster.|V66 Lookout,V99 Channel Rifle
+Drum Mag|Magazine|Much bigger magazine.|Bully SMG,Copperhead RF,@AR
+Hollow-Case Rounds|Magazine|Better magazine, reload and range.|Bully SMG,Copperhead RF,@AR
+Reloader Mag|Magazine|Faster reload, bigger magazine.|Bully SMG,Copperhead RF,@AR
+Steady Rounds|Magazine|Steadier, bigger magazine.|Bully SMG,Copperhead RF,@AR
+Extended Feather Mag|Magazine|Bigger magazine with a lighter feel.|@AR,V75 Scar
+Feather Mag|Magazine|Faster reload, bigger magazine.|@AR,V75 Scar,BR33 Volley Rifle,Hardline PR,Longshot,Stryder M1T,Twin Tap HBR
+Scope Linked Magazine|Magazine|Older gold M77 magazine. The M77’s current gold mod is Interval Mag, so this one can’t be equipped here.|
+Combat Mag|Magazine|Bigger magazine, faster reload, more range.|BR33 Volley Rifle,Hardline PR,Stryder M1T,Twin Tap HBR
+Hi-Cap Mag|Magazine|Bigger magazine.|BR33 Volley Rifle,Hardline PR,Longshot,Stryder M1T,Twin Tap HBR
+Stabilizing Mag|Magazine|Bigger magazine, steadier.|BR33 Volley Rifle,Hardline PR,Longshot,Stryder M1T,Twin Tap HBR
+BFM|Magazine|Bigger magazine.|CE Tactical Sidearm,D54 Battle Pistol,KKV-9SD
+Hi-Speed Mag|Magazine|Faster reload, bigger magazine.|CE Tactical Sidearm,D54 Battle Pistol,KKV-9SD
+Flechette Drum|Magazine|Cracking an enemy shield heals you – even more when you play solo.|KKV-9SD
+Kingmaker Mag|Magazine|Headshots raise your fire rate, up to three stacks.|Longshot
+Extra Mag III|Magazine|Much bigger magazine and faster reload.|Misriah 2442
+Cloudfeather Chamber|Magazine|A bit more capacity and a quicker reload.|V11 Punch,V22 Volt Thrower,V66 Lookout,V75 Scar
+Null-Grav Chamber|Magazine|Volt capacity upgrade.|V11 Punch,V22 Volt Thrower,V66 Lookout,V75 Scar
+Turbo Chamber|Magazine|Faster reload, more capacity.|V11 Punch,V22 Volt Thrower,V66 Lookout,V75 Scar
+Air-cooled Chamber|Magazine|Faster reload, more capacity.|@VC
+Hi-Cap Heatsink|Magazine|More capacity.|@VC,V17 Flamethrower,V00 Zeus RG,V85 Circuit Breaker,V99 Channel Rifle
+Tapered Heatsink|Magazine|Faster reload with a capacity trade-off.|@VC,Ares RG
+Compression Chamber|Magazine|More capacity and range.|V00 Zeus RG,V85 Circuit Breaker,V99 Channel Rifle
+Mega Drive|Magazine|Bigger magazine.|Ares RG
+Turbo Drive|Magazine|Much bigger magazine and faster reload.|Ares RG
+Balanced Payload|Magazine|Balanced capacity and reload boost.|Ares RG
+Turbo Belt|Magazine|Better magazine, reload and move speed.|@LMG
+Balanced Belt|Magazine|Bigger magazine, more range, faster reload.|@LMG
+Mega Belt|Magazine|Much bigger magazine.|@LMG
+Adaptive Mag|Magazine|Lets you switch to burst fire; hitting bodies briefly tightens your aim.|Overrun AR
+Interval Mag|Magazine|Landing accurate shots builds stacks that open up a second fire mode.|M77 Assault Rifle
+Stopping Mag|Magazine|Thermal rounds: hitting enemies pushes them into Overheat.|Impact H-AR
+Rodeo Mag|Magazine|Keep the trigger held and the drum fires faster and faster.|Bully SMG
+Adrenal Feedback Rounds|Magazine|Precision hits cool your shell down and give adrenaline stacks.|Hardline PR
+Infinity Belt|Magazine|Kills top up the belt while the fire rate keeps climbing.|Conquest LMG
+Impact Shockwave|Magazine|Slugs blow up where they land – splash damage plus knockback.|Ares RG
+Thermal Surge Battery|Magazine|Charged bolts track targets and spike their heat when they hit.|V11 Punch
+Overclocked Delimiter|Magazine|Unlocks a third, much stronger overcharge level.|V85 Circuit Breaker
+Combat Grip|Grip|Faster ADS and ready speed.|@AR
+Speed Scout Grip|Grip|Faster, more accurate ADS.|@AR
+Vigilant Grip|Grip|Readies faster, steadier.|@AR
+Snapshot Grip|Grip|Better accuracy on the move and quicker ADS.|@SG,V85 Circuit Breaker
+Guarded Grip|Grip|Readies faster and steadier.|@SG,V85 Circuit Breaker
+Quickdraw Grip|Grip|Faster draw.|V85 Circuit Breaker,@SG
+Full-Auto Selector|Grip|Turns on full-auto hipfire, at the cost of a wider pellet spread.|Misriah 2442
+Control Shield|Shield|Steadier; press to raise an energy shield.|@LMG
+Balanced Shield|Shield|Readies faster, you move faster.|@LMG
+Foundation Shield|Shield|Tighter crouched and ADS aim; press to raise an energy shield.|@LMG
+Duelist Shield|Shield|Better accuracy on the move, quicker ADS.|@LMG
+Circuit Shield|Shield|Faster fire rate while aiming with the front gun shield deployed.|Retaliator LMG
+Overclocked Shield|Shield|Faster fire rate while aiming with the ballistic shield up.|Demolition HMG
+Stabilizing Generator|Generator|A little more stability.|V00 Zeus RG,Ares RG
+Turbo Generator|Generator|Quicker ADS and shorter charge time.|V00 Zeus RG,Ares RG
+Tuned Generator|Generator|Generator tuning upgrade.|Ares RG
+Overclocked Generator|Generator|Magazine size doubles, so double-shot bursts are never cut off.|V00 Zeus RG
+Darksight Scope|Optic|Tighter ADS aim and more aim assist; Darksight reveal on demand.|@PR,V66 Lookout
+Hi-Zoom Optic|Optic|High magnification with a big range boost.|@PR,V66 Lookout
+Suppression Dampener|Barrel|Quicker ADS and steadier; your shots are silenced.|@VB
+Long-Range Barrel|Barrel|More range and tighter hipfire spread.|@SG
+Hipshot Grip|Grip|Better hipfire and moving accuracy; faster movement at higher tiers.|@SG,V85 Circuit Breaker
+Balanced Mag|Magazine|Bigger magazine, faster reload and a bit more range.|CE Tactical Sidearm,D54 Battle Pistol,KKV-9SD
+Steady Mag|Magazine|Bigger magazine and steadier fire.|CE Tactical Sidearm,D54 Battle Pistol,KKV-9SD
+Hi-Cap Chamber|Magazine|Lower volt drain per shot, so the battery lasts much longer.|V11 Punch,V22 Volt Thrower,V66 Lookout,V75 Scar
+Hi-Velocity Payload|Magazine|Bigger magazine and more range.|Ares RG
+Extra Mag I|Magazine|Slightly bigger magazine and faster reload.|Misriah 2442
+Outlaw Legacy|Magazine|Custom Maverick part: faster fire rate and better hipfire accuracy.|Maverick
+Cantilever Stock|Stock|Better accuracy on the move; can be folded.|D54 Battle Pistol,KKV-9SD
+Versatile Stock|Stock|Folding stock for the D54.|D54 Battle Pistol
+Daredevil Stock|Stock|With the stock folded, hipfire charges up damage that you unload in one heavy burst.|D54 Battle Pistol
+Pistol Scope|Optic|Big-zoom scope; precision hits refill your shield.|Magnum MC
+Ghost Barrel|Barrel|Your sidearm makes no sound and leaves no radar trace.|CE Tactical Sidearm
+Ram-Page Mag|Magazine|No fire-rate drop when the gun runs hot, and bullets can bounce.|V75 Scar
+Extra Mag II|Magazine|Medium boost: bigger magazine and faster reload.|Misriah 2442
+Compartmental Mag I|Magazine|Small boost: bigger magazine and more range (III also speeds up reload).|Misriah 2442
+Compartmental Mag II|Magazine|Medium boost: bigger magazine and more range (III also speeds up reload).|Misriah 2442
+Compartmental Mag III|Magazine|Big boost: bigger magazine and more range (III also speeds up reload).|Misriah 2442
+Slick Mag I|Magazine|Small boost: faster fire rate and bigger magazine.|Misriah 2442
+Slick Mag II|Magazine|Medium boost: faster fire rate and bigger magazine.|Misriah 2442
+Slick Mag III|Magazine|Big boost: faster fire rate and bigger magazine.|Misriah 2442
+Fastload Mag I|Magazine|Small boost: faster reload (II and III also add shells).|Misriah 2442
+Fastload Mag II|Magazine|Medium boost: faster reload (II and III also add shells).|Misriah 2442
+Fastload Mag III|Magazine|Big boost: faster reload (II and III also add shells).|Misriah 2442
+Accu-Point Barrel|Barrel|Tighter ADS aim and more aim assist.|V66 Lookout,V99 Channel Rifle
+Rocksteady Barrel|Barrel|Better crouched accuracy and more range.|V66 Lookout,V99 Channel Rifle
+Stabilizing Barrel|Barrel|Steadier fire and more range.|V66 Lookout,V99 Channel Rifle
+Cloudfeather Belt|Magazine|Bigger belt, faster reload and steadier fire.|@LMG
+Rangefinder Optic 1.3X I|Optic|A little more zoom, tighter ADS and crouched accuracy.|@LMG
+Sturdy Brace Grip|Grip|Steadier fire.|@AR
+Ergonomic Grip|Grip|Better handling and less recoil on the first shots of a burst.|
+Weighted Grip|Grip|Less recoil and steadier during sustained fire.|
+Precision Grip|Grip|Much steadier ADS and less vertical recoil.|`.split('\n').map(l=>{const [n,s,d,ws]=l.split('|');const w=[];(ws||'').split(',').forEach(x=>{x=x.trim();if(!x)return;if(x[0]==='@')w.push(...GRP[x.slice(1)]);else w.push(x)});return {n,s,d,ws:w,ex:w.length===1}});
+const SLOTS=['Optic','Barrel','Magazine','Grip','Stock','Shield','Generator'];
+const NOMODS=[];
+const CHIPS=`Afterburner|A slide reloads part of the mag, then you're steadier and more accurate.
+Alarmist|Hits while aiming set off a scan alert.
+Alternating Current|Damaging an EMP’d target restores a lot of health or shield.
+Background Process|Reloads itself while holstered.
+Battle Runner|Kills give you a sprint speed boost.
+Bits Per Second|Precision hits improve stability and reload.
+Blue Blood|Downing a Runner heals you.
+Bounty Hunter|Earn credits for UESC kills.
+Brain Freeze|Precision kills spread Frost.
+Buffer Overflow|Precision hits stack faster reloads.
+Bushwhack|Much tighter hipfire and ADS aim when a fight starts.|1
+Chaos Theory|Sustained damage makes targets drop items or ammo.
+Circuit Tracers|Kills refill a big chunk of the magazine.
+Clarity|While both your tactical and prime are on cooldown, you aim faster and more accurately.|1
+Cloudborn|In smoke: steadier, better handling, faster.
+Cycling Strike|Rapid precision hits put a round back in the mag.|1
+Endless Runner|Effect not documented yet.
+Entomologist|After a short ADS, impacts make an unsettling tick screech.|1
+Exit Buddy|Downing or killing someone speeds up movement for you and nearby allies for a while.
+Exterminator|Bonus damage against the Dire Marsh (Night) threat.
+Eyes On Fire|A kill after using an ability grants a bonus.
+Five Finger Discount|Melee kills or downs partly reload the weapon.
+Flash Draw|Faster ready and swap speed.
+Ghillie Suit|Crouch briefly to gain stability, range and accuracy (2 s since Symbiosis).
+Hacker Surge|Killing a Hacked enemy refunds shields and briefly speeds up your sprint.|1
+Heatsink|Builds up less heat.
+Insomniac|Kills extend Energy Amp.
+Insurance Plan|
+Insurrection|Bonus damage against the UESC.
+Keen Scout|Wider detection range, longer highlights.
+Keyboard Warrior|Kills stack accuracy and range.
+Last Resort|More non-precision damage while overheated.
+Mini Jammer|Aim briefly to gain the Signal Jammer effect; lingers 1 s since Symbiosis.
+Motionsense|Warns you about nearby movement.
+Nervous Energy|During Cardio Kick, kills stack faster ADS, reload and draw.|1
+Opportunist|Chance to refund ammo while your shield is down.
+Optimal Prime|Energy Amp when your Prime ends.
+Ornithologist|Hits while aiming trigger distracting bird calls.
+Punishment|Bonus damage against Sph't.
+Refocuser|Explosive damage grants faster ADS and more aim assist (buffed in Symbiosis).
+Reverse Card|Breaking a Runner's shield recharges yours.
+Rocket Start|A kill while sprinting grants Cardio Kick.
+Rorschach Test|When surrounded, reloads overfill the magazine.
+Scrapyard|Kills may drop healing items or materials.
+Secret Compartment|Opening a container gives you some ammo.|1
+See Ya|Brief invisibility after reloading an empty mag.
+Self-Sharpening||1
+Slip Protocol|Steadier and more accurate on the move.
+Stack Overflow|Reloading from empty overfills the magazine.
+Sucker Punch|After shooting, your next melee hits harder.
+Swarm Directive|Precision kills release healing seekers (6 instead of 4 since Symbiosis).
+Tactical Scrape|Downing or eliminating a hostile gives you tactical energy.|1
+Testament|Aiming boosts range and aim assist.
+Torch Bug|Kills trigger an explosion.
+Toxic Replicator|Killing a Toxin-afflicted hostile releases a new burst of Toxin there.|1
+Trick Reload|Using equipment partly reloads the weapon.|1
+Trigger Discipline|Your first shot is more accurate.
+Urgent Care|While hurt, kills stack faster self-repair.`.split('\n').map(l=>{const [n,d,nw]=l.split('|');return {n,d:d||'',nw:!!nw}});
+const CORES={
+ Destroyer:[['Bombing Run',1,'Every following missile in a volley hits harder.'],['Bombardier',1,'Kills while Search and Destroy is running make it last longer.'],['Explosive Payload',1,'Missiles deal extra splash damage around the impact.'],['Heavy Ordnance',1,'Explosive kills shorten the next Search and Destroy cooldown.'],['Lock \'N Load',2,'Faster weapon ready and reload, and less flinch when you get shot.'],['Myrmidon',2,'More melee damage for a moment after a Thruster boost.'],['Missile Barrage',2,'One more missile per volley and a slightly shorter cooldown.'],['Ankle Breaker',2,'Thruster builds less heat while enemies are close.'],['Adaptive Barrier',3,'Your own shield regenerates much faster while the barricade is up.'],['Bullrush',3,'Riot Barricade stops draining energy during Tactical Sprint.'],['Intake Vents',3,'Tactical Sprint builds less heat.'],['Counter Attack',4,'Hits on your barricade periodically fire a missile back at the attacker.'],['Impact Siphons',4,'Damage the barricade absorbs refills your shield.'],['Reinforced Plating',4,'Tougher barricade that stays up 3 s longer.']],
+ Vandal:[['Tag!',1,'More cannon damage, and hit targets get pinged.'],['Adrenaline Rush',1,'Better weapon handling while Amplify is active.'],['Low Profile',1,''],['Out of Dodge',1,'When your shield breaks, your heat is cleared instantly.'],['Blast Off',2,'Cannon knockback no longer hurts you – it launches you away instead.'],['Extended Amp',2,''],['Cut to the Chase',2,'Disrupt Cannon overcharges faster.'],['Mechanized Holsters',2,'Power Slide reloads ballistic weapons and some volt battery.'],['Adrenal Core',3,'Even less movement heat while Amplified; Cardio Kick extends Amplify.'],['High-Octane Propellant',3,'Microjets push you higher.'],['Microjet Efficiency Package',4,'Extra Microjet charge with less heat.'],['Calling Card',4,'Disrupt Cannon also Hacks everyone caught in the blast.']],
+ Recon:[['Hot Pursuit',1,'Tracker Drone flies faster and farther before it pops.'],['Bad Cop',1,'Finishers grant Tactical and Prime energy.'],['Eye in the Sky',1,'UESC targeting devices you use stay on longer and pulse more often.'],['On The Trail',2,'Stalker trails last much longer; kills on tracked targets cool your heat.'],['Hunter//Killer',2,'Each target your Echo Pulse pings briefly stacks faster equip, reload and stability.'],['Advanced Tracking',3,''],['Cluster Payload',3,'Tracker Drone bursts into shrapnel bomblets for extra damage.'],['Echo Chamber',3,'Echo Pulse sends out extra pulses.'],['Pulse Amplifier',3,'Targets stay revealed 4 s longer after Echo Pulse.'],['Early Warning System',4,'HUD alert when a rival Runner gets close.'],['Intuition',4,'Interrogation already triggers when you down a Runner.']],
+ Assassin:[['Breathing Space',1,'Shroud speeds up reloads inside any smoke.'],['Ghost Protocol',1,'Your smoke fields last longer.'],['Phantom Strike',1,''],['Prowl Kit',1,'Faster crouch movement, even faster while invisible.'],['Flexweave Casing',2,'Faster movement and weapon ready while invisible.'],['Patience',2,'Standing still pauses your invisibility timer but builds heat.'],['Safe Landings',2,'Shadow Dive knocks nearby enemies back and leaves longer-lasting smoke.'],['Ambush',3,'Camo and Shroud invisibility lasts longer.'],['Cloak and Dagger',3,'Smoke clouds are wider and hold together longer.'],['Guerrilla',3,'Camo and Shadow Dive recharge faster inside smoke.'],['Shadow Strike',4,'Melee and knife attacks hit harder from invisibility.'],['Silent Killer',4,'Huge bonus damage for a melee hit to the back while cloaked.'],['Minus Sights',4,'Aim for a moment to turn invisible, at a heat cost.']],
+ Triage:[['Field Medic',1,'Restoration Field heals allies faster.'],['Fresh Install',1,'Crew you revive with Reboot+ briefly get faster ability regen, more agility and heat capacity.'],['High Voltage',1,'Killing an EMP’d target cuts the Battery Overcharge cooldown.'],['Combat Medic',2,'You and allies inside the Restoration Field take less damage.'],['Electron Recapture Sinks',2,'Volt kills during Overcharge refill part of the battery.'],['Friendly Face',2,'Med-Drone clears status effects when it attaches.'],['Extended Field',3,'Restoration Field is bigger and lasts longer.'],['No Good Deed',3,'Burst of healing for you when the Med-Drone attaches to a teammate.'],['Med-Drone Overcharge',3,'Med-Drone heals crew faster and more efficiently.'],['Emergency Response',4,''],['Samaritan',4,'Sharing a consumable via Shareware.exe speeds up your next Med-Drone.'],['Double Dose',4,'Consumables shared through Shareware.exe are stronger.']],
+ Thief:[['Boutique',1,'The Finer Things also boosts reload speed and agility per item carried.'],['Greed Is Good',1,'Full backpack: faster sprint and longer slides.'],['Crime Spree',1,'Each container you open raises loot speed until you’re downed.'],['Hit And Run',2,'Melee right after a grapple Hacks the target and knocks loot from their pack.'],['Keen Eye',2,'Hacking with your X-Ray Visor makes it last longer.'],['Premium Package',2,'Pickpocket Drone lasts longer and takes less damage.'],['Extended Battery',3,'Pickpocket Drone runs longer on one charge.'],['Hideout',3,'You turn invisible while piloting the Pickpocket Drone.'],['Case The Joint',3,'X-Ray Visor scans farther and clearer.'],['Break and Enter',4,'A second Grapple Device charge.'],['Partner In Crime',4,'Unpiloted Pickpocket Drone pulses and pings nearby enemies.'],['X-Ray Vision',4,'Doubles your X-Ray range.']],
+ Sentinel:[['Reversal',1,'Killing an immobilized target heals you over time.'],['Safeguard',1,'Defender System stops more grenades before it expires.'],['Active Recon',2,'Motion Tracker lasts longer.'],['Wellness Beacon',2,'Near your Defender System, you and allies use medical items faster.'],['Safe Space',2,'Defender System covers a larger area.'],['Explosives Expert',3,'Snare Mine detects farther and releases more submunitions.'],['Bandolier',3,'An extra Snare Mine charge.'],['Eminent Domain',4,'Runner grenades your Defender System stops drop to the floor as loot.'],['Threat Assessment',4,'Motion Tracker shows how high or low targets are.']],
+ Bishop:[['Launch Control',1,'Vertical Launch briefly sharpens your airborne weapon accuracy.'],['Data Miner',2,'Killing a Hacked enemy gives tactical energy.'],['Vanishing Act',2,'A Skewer kill makes you briefly invisible.'],['Downforce',3,'Zenith Blade charges faster and you move faster while charging.'],['Complex Geometry',3,'Kunai ricochet off surfaces and between enemies.'],['Fan of Blades',4,'Throw three Kunai in a fan.'],['Double Edged Sword',4,'One extra Zenith Blade attack.']],
+ Shared:[['Close And Personal',0,'Melee and knife attacks build less heat.'],['Glass Cannon',0,'When your shield breaks, abilities briefly regenerate faster.'],['Like For Like',0,'Ballistic kills shorten your MCH effects; volt kills shorten your OS effects.'],['The Big Score',0,'Opening a locked door or container briefly boosts loot speed.'],['Cash Flow',0,'Opening an untouched container pings a nearby data card.'],['Trophy Hunter',0,'Killing a UESC Commander restores tactical and prime energy.'],['Loot Tracker',0,'Using an ability pings the nearest loot container.'],['Communal Cleanse',0,'Status cleanses also apply to nearby crew.'],['Worth The Wait',1,'Shield Charges and Patch Kits start passive regen.']]};
+const IMPL={"Head": [["Augmented Capacitors V1", "Faster Prime ability recovery.", "S", "", "v"], ["Augmented Capacitors V2", "Faster Prime ability recovery.", "E", "Prime recovery +10", "v"], ["Augmented Capacitors V3", "Faster Prime ability recovery.", "D", "Prime recovery +30, Hardware −10", "v"], ["Augmented Capacitors V4", "Faster Prime ability recovery.", "U", "", "v"], ["Augmented Capacitors V5", "Faster Prime ability recovery.", "P", "", "v"], ["Energy Harvesting V1", "Faster Tactical ability recovery.", "S", "", "v"], ["Energy Harvesting V2", "Faster Tactical ability recovery.", "E", "", "v"], ["Energy Harvesting V3", "Faster Tactical ability recovery.", "D", "Tactical recovery +15, Firewall −10", "v"], ["Energy Harvesting V4", "Faster Tactical ability recovery.", "U", "Tactical recovery +40, Firewall −5", "v"], ["Energy Harvesting V5", "Faster Tactical ability recovery.", "P", "", "v"], ["Ping+ V1", "Pings last longer; small boosts to loot speed and hardware.", "S", "", "v"], ["Ping+ V2", "Pings last longer; small boosts to loot speed and hardware.", "E", "", "v"], ["Ping+ V3", "Pings last longer; small boosts to loot speed and hardware.", "D", "Ping duration +40, Loot speed +10, Hardware +10, Heat −10, Firewall −40, Fall resistance −10", "v"], ["Ping+ V4", "Pings last longer; small boosts to loot speed and hardware.", "D", "Ping duration +20, Loot speed +15, Hardware +10", "v"], ["Ping+ V5", "Pings last longer; small boosts to loot speed and hardware.", "P", "", "v"], ["Regen V1", "Better self-repair and faster revives.", "S", "", "v"], ["Regen V2", "Better self-repair and faster revives.", "E", "", "v"], ["Regen V3", "Better self-repair and faster revives.", "D", "Self-repair +40, Revive speed +15", "v"], ["Regen V4", "Better self-repair and faster revives.", "U", "", "v"], ["Regen V5", "Better self-repair and faster revives.", "P", "", "v"], ["Sprint Kit V1", "All-round movement head implant: agility, fall resistance, a bit of heat capacity and loot speed.", "S", "Agility +5, Fall resistance +5, Heat capacity +3, Loot speed +5", "v"], ["Sprint Kit V2", "All-round movement head implant: agility, fall resistance, a bit of heat capacity and loot speed.", "E", "Agility +10, Fall resistance +10, Heat capacity +4, Loot speed +10", "v"], ["Sprint Kit V3", "All-round movement head implant: agility, fall resistance, a bit of heat capacity and loot speed.", "D", "", "v"], ["Sprint Kit V4", "All-round movement head implant: agility, fall resistance, a bit of heat capacity and loot speed.", "U", "", "v"], ["Sprint Kit V5", "All-round movement head implant: agility, fall resistance, a bit of heat capacity and loot speed.", "P", "", "v"], ["Thick Skull V1", "Mostly Firewall (protection against Hack and EMP), plus some heat capacity and fall resistance.", "S", "", "v"], ["Thick Skull V2", "Mostly Firewall (protection against Hack and EMP), plus some heat capacity and fall resistance.", "E", "", "v"], ["Thick Skull V3", "Mostly Firewall (protection against Hack and EMP), plus some heat capacity and fall resistance.", "D", "Firewall +40, Fall resistance +10", "v"], ["Thick Skull V4", "Mostly Firewall (protection against Hack and EMP), plus some heat capacity and fall resistance.", "U", "", "v"], ["Thick Skull V5", "Mostly Firewall (protection against Hack and EMP), plus some heat capacity and fall resistance.", "P", "Firewall +50, Heat capacity +15, Fall resistance +10", "v"], ["Backdraft", "More damage against Overheated enemies.", "SEDUP", "", "n"], ["Bedside Manner", "With a crew member close by you self-repair faster and use healing items quicker.", "SEDUP", "", "n"], ["Blindside", "Finishing a Runner briefly gives you the Signal Jammer effect.", "SEDUP", "", "n"], ["Checkmate", "Your Prime gives you and nearby crew more agility, sprint speed and handling.", "SEDUP", "", "n"], ["Clean Slate", "After you revive someone, nearby crew get their MCH and OS effects cleared.", "SEDUP", "", "n"], ["Counter Intel", "Taking damage at full shields auto-pings the attacker.", "DUP", "", "n"], ["Covert Recovery", "In smoke: faster self-repair and faster healing-item use.", "SEDUP", "", "n"], ["Dynamo", "More agility and heat capacity while both abilities are fully charged.", "SEDUP", "", "n"], ["Emergency Intel", "Getting downed auto-pings whoever downed you.", "SEDUP", "", "n"], ["Energy Harvester", "Using your tactical boosts agility, heat capacity and self-repair.", "SEDUP", "", "n"], ["Energy Reservoir", "Using an Energy Amp gives nearby crew tactical and Prime energy.", "SEDUP", "", "n"], ["Immune Response", "Cleansing a status effect grants a melee or repair bonus.", "SEDUP", "", "n"], ["Last Train Out", "All your stats go up while the final exfil is open.", "SEDUP", "", "n"], ["Logic Bomb", "Precision kills on UESC Hack nearby enemies.", "SEDUP", "", "n"], ["Neural Stabilizer", "Using a Patch Kit briefly boosts weapon accuracy and stability.", "SEDUP", "", "n"], ["Never There", "Stepping into smoke wipes any pings on you.", "SEDUP", "", "n"], ["Pinata", "Explosive kills on UESC can drop credits.", "SEDUP", "", "n"], ["Regen Matrix", "Using your prime or tactical ability gives back some health or shield.", "SEDUP", "", "n"], ["Tox Injectors", "Heavy knife attacks briefly apply Toxin.", "SEDUP", "", "n"], ["Walk It Off", "While a negative status effect is on you, a kill cleanses it.", "SEDUP", "", "n"]], "Torso": [["Helping Hands V1", "Support build: faster revives, better hardware, a little tactical recovery.", "E", "", "v"], ["Helping Hands V2", "Support build: faster revives, better hardware, a little tactical recovery.", "E", "", "v"], ["Helping Hands V3", "Support build: faster revives, better hardware, a little tactical recovery.", "D", "Revive speed +30, Hardware +15, Tactical recovery +5", "v"], ["Helping Hands V4", "Support build: faster revives, better hardware, a little tactical recovery.", "U", "", "v"], ["Helping Hands V5", "Support build: faster revives, better hardware, a little tactical recovery.", "P", "", "v"], ["Hurting Hands V1", "Finisher siphon with a bit of Prime recovery and firewall.", "S", "", "v"], ["Hurting Hands V2", "Finisher siphon with a bit of Prime recovery and firewall.", "E", "", "v"], ["Hurting Hands V3", "Finisher siphon with a bit of Prime recovery and firewall.", "D", "Finisher siphon +35, Firewall +15, Prime recovery +5", "v"], ["Hurting Hands V4", "Finisher siphon with a bit of Prime recovery and firewall.", "U", "", "v"], ["Hurting Hands V5", "Finisher siphon with a bit of Prime recovery and firewall.", "P", "", "v"], ["Knife Fight V1", "Much stronger melee at the cost of loot speed.", "S", "", "v"], ["Knife Fight V2", "Much stronger melee at the cost of loot speed.", "E", "", "v"], ["Knife Fight V3", "Much stronger melee at the cost of loot speed.", "D", "Melee damage +40, Fall resistance +15, Agility −10, Loot speed −35, Hardware −10", "v"], ["Knife Fight V4", "Much stronger melee at the cost of loot speed.", "U", "", "v"], ["Knife Fight V5", "Much stronger melee at the cost of loot speed.", "P", "", "v"], ["Nimble Fingers V1", "Big loot-speed boost for fast looting.", "S", "", "v"], ["Nimble Fingers V2", "Big loot-speed boost for fast looting.", "E", "", "v"], ["Nimble Fingers V3", "Big loot-speed boost for fast looting.", "D", "Loot speed +35, Agility +10, Hardware +10, Melee −20, Fall resistance −10", "v"], ["Nimble Fingers V4", "Big loot-speed boost for fast looting.", "U", "", "v"], ["Nimble Fingers V5", "Big loot-speed boost for fast looting.", "P", "Loot speed +50, Agility +5", "v"], ["Survival Kit V1", "All-rounder: self-repair, revive speed, hardware, firewall and ping duration.", "S", "", "v"], ["Survival Kit V2", "All-rounder: self-repair, revive speed, hardware, firewall and ping duration.", "E", "", "v"], ["Survival Kit V3", "All-rounder: self-repair, revive speed, hardware, firewall and ping duration.", "D", "Self-repair +15, Revive speed +15, Hardware +15, Firewall +15, Ping duration +15", "v"], ["Survival Kit V4", "All-rounder: self-repair, revive speed, hardware, firewall and ping duration.", "U", "", "v"], ["Survival Kit V5", "All-rounder: self-repair, revive speed, hardware, firewall and ping duration.", "P", "", "v"], ["Amped Up", "Faster ADS while an Energy Amp is active.", "SEDUP", "", "n"], ["Autonomous Emergency Kit", "With your shield down, a kill gives part of your shield back.", "SEDUP", "", "n"], ["Back In Action", "Torso implant – effect not listed yet.", "SEDUP", "", "n"], ["Ballistic Resistance", "Less ballistic damage from UESC.", "SEDUP", "", "n"], ["Chain Reaction", "Killing an Overheated enemy explodes and overheats those nearby.", "SEDUP", "", "n"], ["Dr Killjoy", "Finisher Siphon restores health and shield after finishing a Runner.", "SEDUP", "", "n"], ["Edge//Runner", "You move faster with your knife out.", "SEDUP", "", "n"], ["Enzyme Suppressants", "Lingering consumable effects last longer.", "SEDUP", "", "n"], ["Escape Artist", "When your shield breaks, pings on you are cleared.", "SEDUP", "", "n"], ["Fight Club", "Melee hits give you and nearby allies a short, stacking melee-damage bonus.", "SEDUP", "", "n"], ["Freeloader", "Knife kills charge your tactical and prime abilities.", "SEDUP", "", "n"], ["Going Dark", "Invisible while using a healing item.", "SEDUP", "", "n"], ["Haptic Feedback", "Faster looting while a consumable effect is still on you.", "SEDUP", "", "n"], ["Herd Immunity", "Kills give you and nearby allies a short, stacking Hardware and Firewall bonus.", "SEDUP", "", "n"], ["Impact Ping", "Hitting someone with thrown or placed equipment pings them briefly.", "SEDUP", "", "n"], ["Inoculation Kit", "Better stats while under status effects.", "SEDUP", "", "n"], ["Petty Theft", "Melee or knife kills on UESC give you credits.", "SEDUP", "", "n"], ["Savior Complex", "As the last crew member standing you revive faster.", "SEDUP", "", "n"], ["Sleight of Hand", "Loot faster while standing in smoke.", "SEDUP", "", "n"], ["Snapshot Rifling", "Readying a weapon briefly boosts its accuracy and range.", "SEDUP", "", "n"], ["Spectre Protocol", "A precision kill turns you invisible.", "SEDUP", "", "n"], ["Splash Guard", "Splash damage gives agility; less self-inflicted explosive damage.", "SEDUP", "", "n"], ["Sympathetic Reflex", "A kill speeds up aiming and handling for you and crew nearby.", "SEDUP", "", "n"], ["Triage Cloak", "You turn invisible while using a Self-Revive – and so do you and your teammate while you revive them.", "UP", "", "n"]], "Legs": [["Bionic Leg Upgrades V1", "Lots of agility plus finisher siphon; weaker self-repair.", "S", "", "v"], ["Bionic Leg Upgrades V2", "Lots of agility plus finisher siphon; weaker self-repair.", "E", "", "v"], ["Bionic Leg Upgrades V3", "Lots of agility plus finisher siphon; weaker self-repair.", "D", "Agility +35, Finisher siphon +15, Heat −10, Self-repair −10, Hardware −40", "v"], ["Bionic Leg Upgrades V4", "Lots of agility plus finisher siphon; weaker self-repair.", "U", "Agility +50, Finisher siphon +20, Self-repair −10", "v"], ["Bionic Leg Upgrades V5", "Lots of agility plus finisher siphon; weaker self-repair.", "P", "Agility +50, Finisher siphon +20, Self-repair −10", "v"], ["Distance Runner V1", "Movement leg implant; the trade-off is slightly slower weapon handling and aim-down-sights speed.", "S", "", "v"], ["Distance Runner V2", "Movement leg implant; the trade-off is slightly slower weapon handling and aim-down-sights speed.", "E", "", "v"], ["Distance Runner V3", "Movement leg implant; the trade-off is slightly slower weapon handling and aim-down-sights speed.", "D", "", "v"], ["Distance Runner V4", "Movement leg implant; the trade-off is slightly slower weapon handling and aim-down-sights speed.", "U", "", "v"], ["Distance Runner V5", "Movement leg implant; the trade-off is slightly slower weapon handling and aim-down-sights speed.", "P", "", "v"], ["Graceful Landings V1", "High fall resistance with some agility and melee.", "S", "", "v"], ["Graceful Landings V2", "High fall resistance with some agility and melee.", "E", "", "v"], ["Graceful Landings V3", "High fall resistance with some agility and melee.", "D", "Fall resistance +35, Agility +15", "v"], ["Graceful Landings V4", "High fall resistance with some agility and melee.", "U", "Fall resistance +50, Agility +20, Melee +20", "v"], ["Graceful Landings V5", "High fall resistance with some agility and melee.", "P", "", "v"], ["Solid Stance V1", "Hardware and heat capacity; can cost agility and melee.", "S", "", "v"], ["Solid Stance V2", "Hardware and heat capacity; can cost agility and melee.", "E", "", "v"], ["Solid Stance V3", "Hardware and heat capacity; can cost agility and melee.", "D", "Hardware +40, Heat capacity +10, Agility −20, Melee −20, Fall resistance −50", "v"], ["Solid Stance V4", "Hardware and heat capacity; can cost agility and melee.", "U", "Hardware +50, Heat capacity +20", "v"], ["Solid Stance V5", "Hardware and heat capacity; can cost agility and melee.", "P", "", "v"], ["Strike Kit V1", "Leg implant – its exact stat package isn’t documented yet.", "S", "", "v"], ["Strike Kit V2", "Leg implant – its exact stat package isn’t documented yet.", "E", "", "v"], ["Strike Kit V3", "Leg implant – its exact stat package isn’t documented yet.", "D", "", "v"], ["Strike Kit V4", "Leg implant – its exact stat package isn’t documented yet.", "U", "", "v"], ["Strike Kit V5", "Leg implant – its exact stat package isn’t documented yet.", "P", "", "v"], ["Balancing Act", "More Hardware and Firewall the more items your backpack holds.", "SEDUP", "", "n"], ["Bionic Legs", "After a big drop you sprint faster for a moment.", "SEDUP", "", "n"], ["Carnage Cartridge", "Leg implant – effect not documented yet.", "SEDUP", "", "n"], ["Crouching Tiger", "Staying crouched for a moment boosts your melee damage.", "SEDUP", "", "n"], ["Divebomb", "Explosive damage gives you and nearby allies a big, short Agility boost.", "SEDUP", "", "n"], ["Duck and Cover", "Faster repairs and healing right after a slide.", "SEDUP", "", "n"], ["Explosive and Melee Resistance", "Less damage from explosives and melee.", "SEDUP", "", "n"], ["Fast-Twitch Fiber", "Getting hit by melee gives you a short, big speed boost.", "SEDUP", "", "n"], ["Finish The Job", "Breaking an enemy shield gives a short burst of speed.", "SEDUP", "", "n"], ["Frenzy Matrix", "A kill briefly speeds up your tactical recharge and your sprint speed.", "SEDUP", "", "n"], ["Lucky Looter", "Opening an untouched container can give you a Cardio Kick or Energy Amp effect.", "SEDUP", "", "n"], ["Overdrive", "After a slide you sprint faster and build less heat.", "SEDUP", "", "n"], ["Panic Response", "Healing while on low health gives you a short Cardio Kick.", "SEDUP", "", "n"], ["Parting Gift", "Melee or knife kills restore a little health or shield over 3 seconds.", "SEDUP", "", "n"], ["Risk/Reward", "You move faster while your shields are down.", "SEDUP", "", "n"], ["Second Wind", "After a Shield Charge: faster movement and weapon ready for a moment.", "SEDUP", "", "n"], ["Trailblazer Kit", "After a melee kill, your next slide builds no heat.", "SEDUP", "", "n"]]};
+const IPERK=[];
+const PACKS=[['8XS Base Pack',8,'No extra perk.'],['8XS Ammo Pack',8,'Holstered ballistic weapons slowly reload; holstered volt weapons slowly recharge.'],['8XS Med Pack',8,'Health and shield items are used slightly faster.'],
+ ['16XS Base Pack',16,'No extra perk.'],['16XS Ammo Pack',16,'Holstered ballistic weapons reload from your inventory over time; holstered volt weapons recharge at a moderate rate.'],['16XS Med Pack',16,'Health and shield items are used moderately faster.'],
+ ['24XS Base Pack',24,'No extra perk.'],['24XS Ammo Pack',24,'Holstered ballistic weapons reload from your inventory; holstered volt weapons recharge their battery.'],['24XS Med Pack',24,'Health and shield items are used much faster.'],
+ ['24XS Ammo Pack+',24,'Holstered weapons refill 10% of the magazine per second; eliminations generate ammo.'],['24XS Med Pack+',24,'Health and shield items are used much faster; health items also restore some shield and shield items some health.'],['24XS Sneak Pack+',24,'You turn invisible when you open a container.']];
+const SHIELDS=[['Protector V1','One extra shield segment.'],['Protector V2','Two extra shield segments.'],['Protector V3','Three extra shield segments.'],['Reinforced Shields V1','Reinforces your base shield; reinforced segments take half damage.'],['Reinforced Shields V2','Reinforces your base shield; reinforced segments take half damage.'],['Volt Resistance V1','One extra shield segment, geared against volt damage.'],['Kinetic Resistance V2','Geared against kinetic damage.'],['Volt Resistance V2','Two extra shield segments, geared against volt damage.'],['Firewall V1','Raises your Firewall stat.'],['Firewall V2','Raises your Firewall stat.'],['Firewall V3','Raises Firewall a lot (+35) at a small Hardware cost.'],['Spectre Armor','When your shield breaks, you briefly turn invisible.']];
+const EQUIP=[['Ammo Crate','Deployable crate with a small ammo supply.'],['Enhanced Ammo Crate','Deployable crate with more ammo.'],['Advanced Ammo Crate','Deployable crate with lots of ammo.'],['Bubble Shield','Deployable dome shield.'],['Chem Grenade','Impact grenade that splashes caustic liquid.'],['Claymore Mine','Stick it to a floor or wall; blows when someone walks past.'],['EMP Grenade','Bouncing energy grenade with a lingering EMP.'],['Flechette Grenade','Seeking needles hit enemies and heal you.'],['Frag Grenade','Classic frag (nerfed in Symbiosis).'],['Frost Mine','Deployable mine that damages and spreads Frost.'],['Hack Grenade','Grenade that applies Hack.',1],['Heat Grenade','Heat wave that overheats targets.'],['Medical Crate','Deployable healing crate.',1],['Advanced Medical Crate','Deployable crate with stronger healing items.',1],['Superior Medical Crate','Deployable crate with top healing items and Self-Revives.',1],['Proximity Sensor','Alerts you to nearby enemies.'],['Signal Jammer','Scrambles tracking (18 s instead of 120 s since Symbiosis).'],['Smoke Grenade','Thrown smoke cloud that breaks sight lines and hides anyone inside.'],['Throwing Knife','Throwable knife.',1],['Trap Pack','Trap kit.'],['Vector Grenade','Throws out laser pulses that light up the area and mark enemies who come close – an info tool, not a damage grenade.']];
+const ICO={flash:'<path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/>',salvage:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M7 9v.01M17 15v.01"/>',trinket:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',Stock:'<path d="M3 8h10l8 3v4l-8-2H3z"/>',weapon:'<path d="M3 10h13l3-2h2v4h-4l-2 2H9l-1 5H5l1-5H3z"/>',Optic:'<circle cx="12" cy="12" r="6"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',Barrel:'<path d="M3 9h14v6H3zM17 11h4v2h-4"/>',Magazine:'<path d="M8 3h8l-1 18H9zM9 8h6"/>',Grip:'<path d="M6 4h12v5l-4 2-2 10H8l2-10-4-2z"/>',Shield:'<path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/>',Generator:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',Dampener:'<path d="M3 9h12v6H3zM15 10l6-2v8l-6-2"/>',Array:'<path d="M5 5h14v14H5zM9 5v14M15 5v14"/>',Cell:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M10 2h4M13 9l-3 4h4l-3 4"/>',Chip:'<path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',core:'<path d="M12 2l8.7 5v10L12 22l-8.7-5V7zM12 8l3.5 2v4L12 16l-3.5-2v-4z"/>',Head:'<circle cx="12" cy="9" r="5"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/>',Torso:'<path d="M7 4h10l2 6-3 1v9H8v-9l-3-1z"/>',Legs:'<path d="M8 3h8l-1 18h-3l-1-10-1 10H7z"/>',pack:'<path d="M7 8a5 5 0 0 1 10 0v12H7zM9 13h6"/>',gear:'<circle cx="12" cy="14" r="6"/><path d="M10 4h4v4h-4z"/>',med:'<rect x="4" y="6" width="16" height="13" rx="2"/><path d="M12 9v7M8.5 12.5h7"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICO[k]||''}</svg>`;
+const wOf=n=>W.find(w=>w[0]===(n==='V99 Channel'?'V99 Channel Rifle':n))||W[0];
+const modsFor=(n,slot)=>{if(UNQ[n]||POWER[n])return [];if(slot==='Chip')return n==='Biotoxic Disinjector'?[]:CHIPS;return MODS.filter(m=>m.s===slot&&m.ws.includes(n))};
+const mTop=m=>{const o=find('mods',m.n);return o&&o.t&&o.t.length?Math.max(...o.t):-1};
+const byTier=l=>l.slice().sort((a,b)=>mTop(b)-mTop(a));
+const goldOf=n=>SLOTS.flatMap(s=>modsFor(n,s)).filter(m=>mTop(m)===4);
+const mBtn=m=>{const t=mTop(m),c=t>=0?RAR[t][1]:'#8e8e98';return `<button type="button" class="mb${t===4?' gold':''}" style="--rc:${c}" data-info="mods:${slug(m.n)}"><i></i>${esc(m.n)}</button>`};
+function slotsFor(n){if(n==='Biotoxic Disinjector'||UNQ[n]||POWER[n])return [];return SLOTS.filter(s=>modsFor(n,s).length).concat('Chip')}
+const modOf=(slot,n)=>slot==='Chip'?CHIPS.find(c=>c.n===n):MODS.find(m=>m.s===slot&&m.n===n);
+const coreOf=n=>Object.values(CORES).flat().find(c=>c[0]===n);
+const blank=()=>({name:'My Build',shell:'Destroyer',w:[{n:'M77 Assault Rifle',m:{}},{n:'BRRT SMG',m:{}}],cores:['',''],imp:{Head:'',Torso:'',Legs:''},sh:'Protector V1',pk:'16XS Base Pack',eq:'Frag Grenade',fb:['','','','','',''],cons:{patch:3,shield:3,revive:0}});
+const OLD={Optik:'Optic',Lauf:'Barrel','Dämpfer':'Barrel',Dampener:'Barrel',Magazin:'Magazine',Zelle:'Magazine',Cell:'Magazine',Array:'Magazine',Griff:'Grip',Schild:'Shield',Kopf:'Head',Beine:'Legs'};
+function norm(b){const d=blank();if(!b||!Array.isArray(b.w))return d;
+ b.w=[0,1].map(i=>{const x=b.w[i]||d.w[i],m0=x.m&&typeof x.m==='object'?x.m:{},m={};Object.keys(m0).forEach(k=>{if(!m[OLD[k]||k])m[OLD[k]||k]=m0[k]});if(x.c&&!m.Chip)m.Chip={n:String(x.c).replace(/\*$/,''),r:0};
+  const wn=wOf(x.n)[0];Object.keys(m).forEach(k=>{if(!m[k]||!modsFor(wn,k).some(o=>o.n===m[k].n))delete m[k];else m[k]=typeof m[k].t==='number'?{n:m[k].n,t:m[k].t}:{n:m[k].n}});return {n:wn,m}});
+ const r0=b.rar&&typeof b.rar==='object'?b.rar:{};b.rar={};Object.keys(r0).forEach(k=>{if(typeof r0[k]==='number'&&r0[k]>=0&&r0[k]<6)b.rar[k]=r0[k]});
+ b.cores=Array.isArray(b.cores)?b.cores.slice(0,2):['',''];while(b.cores.length<2)b.cores.push('');
+ const im=b.imp||{};b.imp={Head:im.Head||im.Kopf||'',Torso:im.Torso||'',Legs:im.Legs||im.Beine||''};Object.keys(b.imp).forEach(k=>{let v=b.imp[k];if(v&&!(IMPL[k]||[]).some(c=>c[0]===v)&&(IMPL[k]||[]).some(c=>c[0]===v+' V4'))v=v+' V4';if(v==='Edge Runner')v='Edge//Runner';b.imp[k]=(IMPL[k]||[]).some(c=>c[0]===v)?v:''});b.cons=Object.assign({patch:0,shield:0,revive:0},b.cons||{});
+ {const f0=Array.isArray(b.fb)?b.fb:[];b.fb=[0,1,2,3,4,5].map(i=>{const v=String(f0[i]||'');const o=v&&find('flash',v);return o&&(!o.shell||o.shell===b.shell)?v:''})}
+ b.eq=String(b.eq||'').replace(/\*$/,'');if(!SHELLS.find(s=>s.n===b.shell))b.shell='Destroyer';if(!PACKS.find(p=>p[0]===b.pk))b.pk='16XS Base Pack';if(typeof b.sh==='number')b.sh=['','Protector V1','Protector V2','Protector V3','Spectre Armor'][Math.min(4,Math.max(0,b.sh))];if(b.sh&&!SHIELDS.find(s=>s[0]===b.sh))b.sh='';b.name=String(b.name||'My Build').replace(/^Mein Build$/,'My Build').slice(0,40);return b}
+const PRESETS=[
+ {name:'Sentinel Lockdown',shell:'Sentinel',w:[{n:'Impact H-AR',m:{Optic:{n:'Midsight Optic'},Magazine:{n:'Steady Rounds'},Grip:{n:'Combat Grip'},Chip:{n:'Keyboard Warrior'}}},{n:'Bully SMG',m:{Barrel:{n:'Weighted Barrel'}}}],cores:['Worth The Wait','Trophy Hunter'],imp:{Head:'Augmented Capacitors',Torso:'Survival Kit',Legs:'Bionic Leg Upgrades'},sh:'Protector V3',pk:'24XS Med Pack',eq:'Heat Grenade',cons:{patch:3,shield:4,revive:1}},
+ {name:'Volt Medic',shell:'Triage',w:[{n:'V75 Scar',m:{Optic:{n:'Twinscope Optic'},Barrel:{n:'Accu-point Dampener'},Magazine:{n:'Turbo Chamber'},Chip:{n:'Swarm Directive'}}},{n:'V22 Volt Thrower',m:{Magazine:{n:'Cloudfeather Chamber'}}}],cores:['High Voltage','Electron Recapture Sinks'],imp:{Head:'Regen',Torso:'Going Dark',Legs:'Duck and Cover'},sh:'Protector V2',pk:'24XS Med Pack+',eq:'EMP Grenade',cons:{patch:5,shield:4,revive:1}},
+ {name:'Loot Goblin',shell:'Thief',w:[{n:'M77 Assault Rifle',m:{Magazine:{n:'Reloader Mag'},Chip:{n:'Secret Compartment'}}},{n:'BRRT SMG',m:{Barrel:{n:'Nano-Suppressor'}}}],cores:['Greed Is Good','Case The Joint'],imp:{Head:'Dynamo',Torso:'Nimble Fingers',Legs:'Trailblazer Kit'},sh:'Protector V1',pk:'24XS Sneak Pack+',eq:'Smoke Grenade',cons:{patch:3,shield:3,revive:0}},
+ {name:'Sky Blade',shell:'Bishop',w:[{n:'WSTR Combat Shotgun',m:{Barrel:{n:'Pinpoint Barrel'},Chip:{n:'Bushwhack'}}},{n:'Hardline PR',m:{Barrel:{n:'Tru-shot Barrel'}}}],cores:['Worth The Wait','Loot Tracker'],imp:{Head:'Dynamo',Torso:'Splash Guard',Legs:'Trailblazer Kit'},sh:'Spectre Armor',pk:'16XS Base Pack',eq:'Hack Grenade',cons:{patch:3,shield:3,revive:0}}];
+const clone=o=>JSON.parse(JSON.stringify(o));
+function checks(){
+ const out=[],w=B.w.map(x=>wOf(x.n)),rg=w.map(x=>RANGE[x[1]]);
+ if(rg[0]===rg[1])out.push(['warn',`Both weapons are ${rg[0]}-range. Add one for ${rg[0]==='close'?'mid or long':'close'} range.`]);else out.push(['ok','Good range coverage: '+rg.join(' + ')+'.']);
+ const am=[...new Set(w.map(x=>x[2]).filter(Boolean))];if(am.length>1)out.push(['','Two ammo types ('+am.join(', ')+') – leave backpack space.']);
+ const tot=B.w.reduce((a,x)=>a+slotsFor(x.n).length,0),fil=B.w.reduce((a,x)=>a+Object.keys(x.m).length,0);
+ if(tot)out.push([fil===tot?'ok':'',`${fil} of ${tot} mod slots filled.`]);
+ if(B.cores[0]&&B.cores[0]===B.cores[1])out.push(['warn','Same core twice – pick two different ones.']);
+ if(!B.cores[0]&&!B.cores[1])out.push(['warn','No cores equipped – you’re leaving ability power on the table.']);
+ if(!(+B.cons.patch)&&!(+B.cons.shield))out.push(['warn','No healing packed. Bring Patch Kits or Shield Charges.']);
+ if(B.shell==='Triage'&&w.some(x=>/Volt/.test(x[2])))out.push(['ok','Volt weapon + Battery Overcharge: EMP on shield break.']);
+ if(B.shell==='Sentinel'&&rg.includes('close'))out.push(['ok','Close-range weapon + Castle Doctrine: faster handling when surrounded.']);
+ if(B.shell==='Thief'&&B.pk!=='16XS Base Pack')out.push(['ok','Bigger backpack + The Finer Things: more items = better handling.']);
+ if(B.shell==='Bishop'&&rg.includes('close'))out.push(['ok','Close-range weapon suits Bishop’s blade style.']);
+ return out}
+const txt=(b)=>{const B0=B;if(b)B=b;try{return txtI()}finally{B=B0}};const txtI=()=>[`${B.name} (${B.shell})`,...B.w.map((x,i)=>`Weapon ${i+1}: ${x.n}`+Object.entries(x.m).map(([k,v])=>`\n  ${k}: ${v.n}`).join('')),`Cores: ${B.cores.filter(Boolean).join(', ')||'–'}`,`Implants: ${Object.entries(B.imp).map(([k,v])=>k+' '+(v||'–')).join(' · ')}`,`Shield: ${B.sh||'–'} · Backpack: ${B.pk} · Equipment: ${B.eq||'–'}`,`Patch Kits ${B.cons.patch} · Shield Charges ${B.cons.shield} · Self-Revive ${B.cons.revive}`,...(B.fb.some(Boolean)?[`Flash Boosts (Expedition only): ${B.fb.map((v,i)=>v?v+(B.rar&&B.rar['f'+i]!=null?' ('+RAR[B.rar['f'+i]][0]+')':''):'').filter(Boolean).join(', ')}`]:[])].join('\n');
+
+const NA='Check the effect in game.';
+
+/* ---------- storage ---------- */
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const nb=b=>{const id=b&&b.id;const x=norm(b);x.id=id||nid();return x};
+let B;try{B=JSON.parse(localStorage.getItem('mc-draft'))}catch(e){}B=nb(B);
+let builds;try{builds=JSON.parse(localStorage.getItem('mc-builds'))}catch(e){}builds=Array.isArray(builds)?builds.map(nb):[];
+let activeId;try{activeId=localStorage.getItem('mc-active')}catch(e){}
+let seeded=false;if(!builds.length){builds=PRESETS.slice(0,2).map(p=>nb(clone(p)));seeded=true}
+if(!builds.some(b=>b.id===activeId))activeId=builds[0].id;
+const draft=()=>{try{localStorage.setItem('mc-draft',JSON.stringify(B))}catch(e){}};
+const keepLocal=()=>{try{localStorage.setItem('mc-builds',JSON.stringify(builds));localStorage.setItem('mc-active',activeId)}catch(e){}};
+const keep=()=>{keepLocal();cloudPush()};
+/* ---------- cloud save (Claude account) ---------- */
+const CS={db:null,col:'',meta:'',ready:false,state:'local'};const synced={};let syncedA=null,cq=Promise.resolve();
+const SYNC={loading:'Connecting to your account…',cloud:'Saved to your Claude account – on every device',local:'Saved on this device only',error:'Couldn’t save online – kept on this device'};
+function setSync(s){CS.state=s;document.querySelectorAll('.syncLbl').forEach(e=>{e.textContent=SYNC[s];e.dataset.s=s})}
+function cloudPush(){if(!CS.ready)return;cq=cq.then(async()=>{const db=CS.db,ids=new Set(builds.map(b=>b.id));
+ for(let i=0;i<builds.length;i++){const b=builds[i],j=JSON.stringify(b),k=j+'|'+i;if(synced[b.id]!==k){await db.doc(CS.col+'/'+b.id).set({b:j,o:i,n:b.name});synced[b.id]=k}}
+ for(const id of Object.keys(synced))if(!ids.has(id)){await db.doc(CS.col+'/'+id).delete();delete synced[id]}
+ if(syncedA!==(activeId||'')){await db.doc(CS.meta).set({active:activeId||''});syncedA=activeId||''}
+ setSync('cloud')}).catch(()=>setSync('error'))}
+function rerender(){if(cur==='home')renderHome();if(cur==='loadouts')renderLoadouts();if(cur==='sum')renderSum()}
+async function cloudInit(){if(typeof claude==='undefined'||!claude.use)return setSync('local');setSync('loading');const to=setTimeout(()=>{if(!CS.ready)setSync('local')},10000);
+ try{const db=await claude.use('db'),u=await claude.use('user');if(!db||!u){clearTimeout(to);return setSync('local')}
+  const id=await u.id();if(!id){clearTimeout(to);return setSync('local')}
+  CS.db=db;CS.col='data/users/'+id;CS.meta='data/users/'+id+'/lists/meta/state';
+  const snap=await db.collection(CS.col).get(),ms=await db.doc(CS.meta).get();clearTimeout(to);
+  const rows=snap.docs.map(d=>{const x=d.data();try{return x&&x.b?{o:x.o||0,b:nb(JSON.parse(x.b))}:null}catch(e){return null}}).filter(Boolean).sort((a,b)=>a.o-b.o);
+  if(rows.length){builds=rows.map(r=>r.b);builds.forEach((b,i)=>synced[b.id]=JSON.stringify(b)+'|'+i);
+   const a=ms.exists&&ms.data()&&ms.data().active;syncedA=a||'';activeId=builds.some(b=>b.id===a)?a:builds[0].id;keepLocal();CS.ready=true;setSync('cloud');rerender();
+   if(syncedA!==activeId)cloudPush();return}
+  if(snap.metadata&&snap.metadata.fromCache){setSync('local');return}
+  CS.ready=true;
+  if(!seeded)cloudPush();else setSync('cloud')
+ }catch(e){clearTimeout(to);setSync('error')}}
+
+/* ---------- item registry ---------- */
+const CAT={weapons:['Weapons','#ff5b1f'],mods:['Mods','#7fd3ff'],chips:['Chips','#b89bff'],cores:['Cores','#ff8fc0'],implants:['Implants','#ff9d6c'],shields:['Shields','#5fd6b5'],backpacks:['Backpacks','#ffd34d'],equipment:['Equipment','#ff7a68'],shells:['Shells','#ff5b1f'],salvage:['Salvage','#c9a26b'],valuables:['Valuables','#ffd34d'],flash:['Flash Boosts','#5ff0ff']};
+const WG={Pistol:'M14 8h26v6H30l-2 3h-5l-2 9h-7l3-12h-3z',SMG:'M6 9h36l4-2h6v5h-8l-3 2H34l-2 3h-4l-1 9h-6l1-9h-4l-2-3H6zM24 17h5v8h-5z',Shotgun:'M2 9h50v4H40l-3 3H22l-6 8H8l5-9H2z','Assault Rifle':'M2 10h10l2-2h26l2 2h16v4H44l-4 3h-6l-2 8h-6l1-8h-6l-2-3H14l-4 4H4l2-4H2z','Precision Rifle':'M2 10h10l2-2h26l2 2h16v4H44l-4 3h-6l-2 8h-6l1-8h-6l-2-3H14l-4 4H4l2-4H2zM22 3h14v4H22z','Sniper Rifle':'M0 11h20l2-3h10V5h12v3h4l2 3h14v3H48l-4 3H32l-2 7h-6l1-7h-5l-6-3H0z','Machine Gun':'M2 9h44l4-2h12v6H48l-4 4H32l-1 3h8v6H25l1-9h-6l-4 4H6l3-6H2z',Railgun:'M2 8h40l6 3h14v4H48l-6 3H30l-2 8h-6l1-8h-5l-4-3H2zM10 11h28v1H10z',Special:'M4 10h30l4-3h10v4h12v4H48v3H38l-4-3h-8l-2 9h-6l1-9H8l-4-3z'};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const IT=[],IX={};
+const put=o=>{o.id=o.cat+':'+slug(o.name);if(!IX[o.id]){IT.push(o);IX[o.id]=o}return o};
+W.forEach(w=>{const u=UNQ[w[0]];put({cat:'weapons',name:w[0],sub:(u?'Unique · ':POWER[w[0]]?'Power weapon · ':'')+w[1]+(w[2]?' · '+w[2]:''),desc:u?u.d:(w[3]?w[3][0].toUpperCase()+w[3].slice(1)+'.':''),w,nw:w[4],t:u?(u.t?[RL[u.t]]:[]):POWER[w[0]]&&POWER[w[0]].t?[RL[POWER[w[0]].t]]:[0],u,pw:!!(POWER[w[0]]&&POWER[w[0]].t)})});
+MODS.forEach(m=>put({cat:'mods',name:m.n,sub:m.s+' mod',desc:m.d,m,t:tiersOf('mods',m.n)}));
+CHIPS.forEach(c=>put({cat:'chips',name:c.n,sub:'Chip mod',desc:c.d||NA,nw:c.nw,t:tiersOf('chips',c.n)}));
+Object.entries(CORES).forEach(([sh,l])=>l.forEach(c=>put({cat:'cores',name:c[0],sub:sh==='Shared'?'Shared core':sh+' core',desc:c[2]||NA,shell:sh,t:c[1]>=0?[c[1]]:null})));
+Object.entries(IMPL).forEach(([sl,l])=>l.forEach(c=>put({cat:'implants',name:c[0],sub:sl+' implant',desc:c[1]||NA,slot:sl,named:c[4]==='n',st:c[3],t:[...c[2]].map(x=>RL[x])})));
+SHIELDS.forEach(s=>put({cat:'shields',name:s[0],sub:'Shield',desc:s[1],t:tiersOf('shields',s[0])}));
+PACKS.forEach(p=>put({cat:'backpacks',name:p[0],sub:'+'+p[1]+' slots',desc:p[2],size:p[1],t:[p[0].endsWith('+')?4:{8:1,16:2,24:3}[p[1]]]}));
+EQUIP.forEach(e=>put({cat:'equipment',name:e[0],sub:'Equipment',desc:e[1],nw:e[2],t:tiersOf('equipment',e[0])}));
+const cr=v=>v==null?'Not listed':v.toLocaleString('en-US')+' credits';
+SAL.forEach(s=>put({cat:'salvage',name:s[0],sub:(s[3]?s[3]+' salvage':'Salvage'),desc:'Crafting material for faction upgrades and barters'+(s[3]?' ('+s[3].toLowerCase()+' type)':'')+'. Sell it for credits if you don’t need it.',val:s[2],kind:s[3],t:[RL[s[1]]]}));
+const FLASH=[["Primed Backup", "S", "", "Dropping to critical health refills part of your prime ability.", "30% · 45% · 60% · 75%"], ["Stimpak", "S", "", "Every Shield Charge or Patch Kit you use also gives you ability energy.", "10% · 15% · 20% · 25%"], ["Energizing Strike", "S", "", "Your melee hits charge your tactical ability.", "8% · 12% · 16% · 20%"], ["Hailstorm", "S", "", "Kills with Light Round guns build stacks of faster reload and handling.", "3 · 5 · 7 · 9 stacks"], ["Mass Stabilizer", "S", "", "Heavy Round guns get steadier and more accurate the longer you hold fire.", "+10 · 15 · 20 · 25 per second"], ["Shredder Rounds", "S", "", "Heavy Rounds do extra damage to targets without shields.", "+5% · 8% · 11% · 14%"], ["Extinction Rounds", "S", "", "Kills with MIPS guns stack up a damage bonus (30% per stack).", "2 · 3 · 4 · 5 stacks"], ["Lightweight Composites", "S", "", "MIPS guns come out and aim faster and stay more accurate on the move.", "+20 · 30 · 40 · 50"], ["Leeching Voltage", "S", "", "Kills with Volt Battery guns can refill your shield.", "20% · 30% · 40% · 50% chance"], ["Shield Disruptor", "S", "", "Volt Battery guns deal extra damage to shields.", "+5% · 8% · 11% · 14%"], ["EMP Munitions", "S", "", "Kills with Volt Cell guns set off an EMP blast around the target.", "3 · 3.7 · 4.4 · 5.2 m radius"], ["Headhunter Cells", "S", "", "Volt Cell guns hit UESC Commanders and Wardens much harder.", "+30% · 40% · 50% · 60%"], ["Light-Arms Recovery", "S", "", "Kills with Light Round guns can heal you.", "20% · 30% · 40% · 50% chance"], ["Shrapnel Rounds", "S", "", "Keeping up damage on a target throws off shrapnel that overheats.", "15 · 25 · 35 · 45"], ["Superconductor", "S", "", "Killing an enemy hit by EMP zaps other enemies nearby.", "2 · 3 · 4 · 5 targets (11 · 14 · 17 · 20 m)"], ["Meltdown", "S", "", "Kills can leave a burning pool that overheats enemies.", "5 · 8 · 11 · 14 s"], ["Tox Burst", "S", "", "Getting kills quickly in a row releases a toxin cloud.", "3 · 4 · 5 · 6 m radius"], ["Crash Cascade", "S", "", "Killing a hacked enemy passes the hack on to one nearby.", "5 · 6 · 7 · 8 s"], ["Iron Harvest", "S", "", "UESC Recruits can drop seeking flechettes when they die. Unlocked via Arachne rank.", "20% · 30% · 40% · 50% chance"], ["Reboot Resupply", "E", "", "UESC Commanders can drop a Self-Revive.", "20% · 30% · 40% chance"], ["Emergency Deflector", "E", "", "When your shield breaks you take 40% less damage for a moment.", "4 · 5 · 6 s"], ["Countermeasure", "E", "", "UESC that carry a status effect deal less damage to you.", "−20% · 35% · 50%"], ["Emergency Cloak", "E", "", "Dropping to critical health turns you invisible.", "4 · 7 · 10 s"], ["Black Hat Protocol", "S", "", "Dropping to critical health hacks enemies around you.", "8 · 12 · 16 · 20 m radius"], ["Recruit Resist", "S", "", "Less damage from basic UESC.", "−5% · 10% · 15% · 20%"], ["Elite Resist", "S", "", "Less damage from elite UESC.", "−5% · 10% · 15% · 20%"], ["Command Resist", "S", "", "Less damage from Commanders and Wardens.", "−5% · 10% · 15% · 20%"], ["Replicator", "S", "", "A kill with thrown explosive gear can give you that gear back.", "20% · 40% · 60% · 80% chance"], ["High-Yield Explosives", "S", "", "Your explosive equipment hits harder.", "+25% · 40% · 55% · 70%"], ["Munitions Resupply", "S", "", "UESC Assault units can drop an Ammo Crate. Unlocked via Traxus rank.", "25% · 50% · 75% · 100% chance"], ["Explosive Resupply", "S", "", "UESC Grenadiers can drop a Frag Grenade. Unlocked via MIDA rank.", "25% · 50% · 75% · 100% chance"], ["Thermal Resupply", "S", "", "UESC Scouts can drop a Heat Grenade.", "25% · 50% · 75% · 100% chance"], ["Metabolic Resupply", "S", "", "UESC Ghosts can drop a buff consumable.", "25% · 50% · 75% · 100% chance"], ["Impact Roulette", "E", "", "Melee kills give you a random buff.", "15 · 25 · 35 s"], ["Kinetic Refactor", "S", "", "Melee hits give your guns +25% damage for a short time. Unlocked via Sekiguchi rank.", "3 · 5 · 7 · 9 s"], ["Berserker Trigger", "S", "", "With your shield down, melee hits harder and you stack damage resistance.", "15 · 25 · 35 · 45"], ["Immobilizing Strike", "S", "", "Unarmed hits stick a delayed explosive on the target that pins it in place.", "cooldown 30 · 22.5 · 15 · 7.5 s"], ["Slipstream", "S", "", "You take less damage while sprinting.", "−5% · 10% · 15% · 20%"], ["Shock Absorption", "E", "", "Taking fall damage reloads your gun and gives you a Cardio Kick.", "20 · 30 · 40 s"], ["Mech-Breaker", "S", "", "Ballistic guns deal bonus damage to enemies with an MCH effect.", "+10% · 15% · 20% · 25%"], ["Volt Overload", "S", "", "Volt guns deal bonus damage to enemies with an OS effect. Unlocked via NuCaloric rank.", "+10% · 15% · 20% · 25%"], ["Caustic Payload", "S", "", "Overheat and Toxin hurt more over time.", "+30% · 60% · 90% · 120%"], ["Contagion Reversal", "S", "", "Your hits spread debuffs; killing a debuffed enemy reloads your gun.", "5 · 8 · 11 · 14 s"], ["Kinetic Erosion", "E", "", "Ballistic damage puts a random MCH effect on the target.", "5 · 9 · 13 s"], ["System Overload", "E", "", "Volt damage puts a random OS effect on the target.", "5 · 9 · 13 s"], ["Heat Transfer", "E", "", "Using a buff loads your gun with overheating rounds.", "7 · 11 · 15 s"], ["Toxic Relay", "E", "", "Melee hits load your gun with toxin rounds.", "5 · 8 · 11 s"], ["Malware Mag", "E", "", "Precision kills load your gun with hacking rounds.", "5 · 8 · 11 s"], ["Absolute Zero", "E", "", "Reloading after a kill loads frost rounds.", "5 · 8 · 11 s"], ["Lockstep", "E", "", "Explosive damage loads rounds that pin enemies in place.", "7 · 11 · 15 s"], ["Grounding Blast", "E", "", "Killing a pinned enemy causes an explosion.", "5 · 7 · 9 m radius"], ["Short Circuit", "E", "", "Reloading an empty magazine loads EMP rounds.", "5 · 8 · 11 s"], ["Sidearm Refinement", "S", "", "Pistols get more range, accuracy and precision damage.", "stats +15 · 25 · 35 · 45, damage +5% · 10% · 15% · 20%"], ["Reconstructive Rounds", "S", "", "Steady damage with an SMG or AR puts ammo back in the mag.", "12% · 18% · 24% · 30% of the mag"], ["Withering Fire", "S", "", "LMG damage climbs the longer you keep firing.", "+2.5% · 5% · 7.5% · 10% per second"], ["Full Focus", "S", "", "Aiming a sniper powers up your next shot.", "+30% · 45% · 60% · 75%"], ["Grace Period", "S", "", "Body hits raise precision-rifle damage, up to 3 stacks.", "+10% · 20% · 30% · 40% per stack"], ["High-Capacity Ionizer", "S", "", "Railguns hit harder the longer they stay overcharged.", "+20% · 30% · 40% · 50% per second"], ["Point Man", "S", "", "Shotgun kills give back health or shield.", "5 · 10 · 15 · 20 base"], ["Crowd Controller", "S", "", "After hitting 3 different targets, SMGs and ARs deal more damage.", "3 · 5 · 7 · 9 s"], ["Rifleman's Gambit", "S", "", "Getting hit while aiming a precision rifle gives you a damage bonus.", "5 · 10 · 15 · 25 s"], ["Personal Defense", "S", "", "Pistols hit harder the more health you are missing.", "+5% · 10% · 15% · 20%"], ["Magrail Accelerators", "S", "", "Railgun kills speed up charging.", "+25 · 35 · 45 · 55"], ["Sniper's Rhythm", "S", "", "Precision kills with a sniper speed up your next reload.", "+25 · 50 · 75 · 100"], ["Pressure Loader", "S", "", "Shotguns reload faster when an enemy is close.", "+25 · 50 · 75 · 100"], ["Shield Siphon", "S", "", "Breaking a shield with an LMG puts ammo back in the mag.", "12% · 18% · 24% · 30% of the mag"], ["Concealment Perpetuator", "C", "Assassin", "Your smoke fields stay up as long as you stay hidden.", ""], ["Executioner Protocol", "C", "Assassin", "Kills from behind give you invisibility or make it last longer.", ""], ["Patch Augment", "C", "Sentinel", "Your Defender System heals you whenever it catches an explosive.", ""], ["Stopping Power", "C", "Sentinel", "Pistols, SMGs and shotguns hit harder up close.", ""], ["Thermal Energizer", "C", "Vandal", "Kills during Amplify make it last longer and dump your heat.", ""], ["Overcharged Disruptor", "C", "Vandal", "A fully overcharged Disrupt Cannon covers a bigger area.", ""], ["Shatter Munitions", "C", "Destroyer", "Search and Destroy missiles drop bomblets that pin enemies in place.", ""], ["Momentum Piston", "C", "Destroyer", "After a tactical sprint your next melee hits much harder.", ""], ["Hunting Party", "C", "Recon", "Your Tracker Drone can blow up on several targets.", ""], ["Information Overflow", "C", "Recon", "Killing an enemy pinged by Echo Pulse refills your shield.", ""], ["Investment Analysis", "C", "Thief", "Enemies hacked by your X-Ray Visor take extra damage.", ""], ["Detonator Drone", "C", "Thief", "Your Pickpocket Drone explodes when destroyed and can refund prime energy.", ""], ["Trickle Charge", "C", "Triage", "Battery Overcharge also gives you an Energy Amp.", ""], ["Weaponized Defib", "C", "Triage", "Reboot+ hits arc electricity to nearby enemies.", ""], ["Shockwave Technique", "C", "Bishop", "Vertical Launch damages and knocks back enemies around you.", ""], ["Mirror Technique", "C", "Bishop", "While charging Zenith Blade you bounce projectiles back.", ""]];
+const FT={S:[0,1,2,3],E:[1,2,3],C:[5]};
+FLASH.forEach(f=>put({cat:'flash',name:f[0],sub:f[2]?f[2]+' only · Contraband':'Expedition boost',desc:f[3],shell:f[2],fvals:f[4]?f[4].split(' · '):[],t:FT[f[1]].slice()}));
+VAL.forEach(v=>put({cat:'valuables',name:v[0],sub:v[3],desc:v[4]||'Worth credits only – sold automatically when you exfil.',val:v[2],kind:v[3],t:v[1]?[RL[v[1]]]:[]}));
+SHELLS.forEach(s=>put({cat:'shells',name:s.n,sub:s.r+' shell',desc:s.say,s}));
+IT.forEach(o=>{if(o.cat==='flash'||(o.cat==='weapons'&&o.name==='Firestorm'))o.exp=1});
+(function(){const SPLIT=['mods','chips','cores','implants','shields','backpacks','equipment','flash'],out=[];IT.forEach(o=>{if(SPLIT.includes(o.cat)&&o.t&&o.t.length>1){const vs=o.t.slice().sort((a,b)=>a-b).map(t=>{const v=Object.assign({},o,{t:[t],id:o.id+'@'+t,vb:o.id,vt:t});if(o.cat==='flash'&&o.fvals&&o.fvals.length){const k=o.t.slice().sort((a,b)=>a-b).indexOf(t);v.fval=o.fvals[k]||''}
+if(o.cat==='mods'&&o.desc&&!/[IV]$/.test(o.name)){const pre={0:'Smallest version',1:'Small effect',2:'Medium effect',3:'Strongest version'}[t];if(pre)v.desc=pre+' – '+o.desc}IX[v.id]=v;return v});o.vars=vs.map(v=>v.id);out.push(...vs)}else out.push(o)});IT.length=0;IT.push(...out)})();
+const find=(cat,name)=>IX[cat+':'+slug(name)];
+const fv=(cat,name,t)=>{const b=find(cat,name);if(!b)return b;if(t!=null&&IX[b.id+'@'+t])return IX[b.id+'@'+t];return b};
+const rk=(b,k)=>b&&b.rar?b.rar[k]:undefined;
+const varsOf=o=>o&&o.vars?o.vars.map(i=>IX[i]):[o];
+const top=o=>o&&o.t&&o.t.length?Math.max(...o.t):null;
+const tcol=o=>{const t=top(o);return t!=null?RAR[t][1]:o.cat==='shells'?o.s.c:CAT[o.cat][1]};
+const tname=o=>{if(!o||!o.t)return '';if(!o.t.length&&o.cat!=='weapons'&&o.cat!=='perks')return 'Rarity not listed';if(o.cat==='implants'&&o.t.length===5)return 'All rarities';if(o.cat==='perks'&&!o.t.length)return 'Any rarity';if(o.cat==='weapons'&&o.pw)return RAR[o.t[0]][0]+' power weapon';if(o.cat==='weapons')return o.u?(o.t.length?RAR[o.t[0]][0]+' unique':'Unique, tier not listed'):'Tier set by mods';return o.t.length>1?RAR[o.t[0]][0]+'–'+RAR[o.t[o.t.length-1]][0]:RAR[o.t[0]][0]};
+const subT=o=>o.sub+(o.t&&o.t.length&&(o.cat!=='weapons'||o.u||o.pw)?' · '+tname(o):'')+(o.val!=null&&(o.cat==='salvage'||o.cat==='valuables')?' · '+o.val.toLocaleString('en-US')+' cr':'');
+function thumb(o,cls){if(o&&PIC.has(o.id))return `<span class="th ${cls||''} ph"><img src="${PIC.get(o.id)}" alt=""></span>`;if(!o)return `<span class="th ${cls||''}" style="--c:#5a6052">${ico('gear')}</span>`;
+ const c=tcol(o);
+ if(o.cat==='shells')return `<span class="th av ${cls||''}" style="--c:${o.s.c}">${avatar(o.s,cls&&cls.includes('lg'))}</span>`;
+ if(o.cat==='weapons')return `<span class="th wpn ${cls||''}" style="--c:${c}"><svg viewBox="0 0 64 28" fill="currentColor" aria-hidden="true"><path d="${WG[o.w[1]]||WG.Special}"/></svg></span>`;
+ const g={mods:o.m&&o.m.s,chips:'Chip',cores:'core',implants:o.slot,perks:o.slot,shields:'Shield',backpacks:'pack',equipment:'gear',salvage:'salvage',flash:'flash',valuables:o.kind==='Trinket'?'trinket':'cash'}[o.cat];
+ return `<span class="th ${cls||''}" style="--c:${c}">${ico(g)}</span>`}
+const newB=o=>o&&o.nw?'<span class="new">new</span>':'';
+
+/* ---------- toast & layers ---------- */
+let tt,undoFn=null;
+function toast(t,u){$('#toast-t').textContent=t;undoFn=u||null;$('#undo').hidden=!u;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),u?5000:2200)}
+$('#undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')};
+const lock=()=>{document.body.style.overflow=document.querySelector('.layer.on')?'hidden':''};
+const openL=id=>{$('#'+id).classList.add('on');lock();setTimeout(()=>{const f=$('#'+id+' [data-close]:not(.bg)');if(f)f.focus()},30)};
+const closeL=id=>{$('#'+id).classList.remove('on');if(id==='detail'){dstack=[];dI=[]}if(id==='sheet')stack=[];lock()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)closeL(c.dataset.close)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['act','detail','sheet'])if($('#'+id).classList.contains('on')){id==='detail'?dBack():id==='sheet'?sBack():closeL(id);break}});
+
+/* ---------- search helper ---------- */
+const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'');
+function filterIn(root,q){const k=nz(q),ws=q.toLowerCase().split(/\s+/).filter(Boolean);let any=false;
+ root.querySelectorAll('[data-s]').forEach(o=>{const hit=!k||nz(o.dataset.s).includes(k)||ws.every(w=>o.dataset.s.includes(w));o.hidden=!hit;if(hit)any=true});
+ root.querySelectorAll('.ogrp').forEach(g=>{let n=g.nextElementSibling,v=false;while(n&&!n.classList.contains('ogrp')){if(!n.hidden&&n.matches('[data-s]'))v=true;n=n.nextElementSibling}g.hidden=!!k&&!v});
+ const nr=root.querySelector('.nores');if(nr)nr.hidden=any||!k}
+const sbox=ph=>`<div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" data-q placeholder="${ph}" aria-label="${ph}"></div><p class="empty nores" hidden>Nothing matches your search.</p>`;
+const pickRow=(o,sel,attr,extra)=>`<div class="pick" data-s="${esc((o.name+' '+o.sub+' '+(o.desc||'')).toLowerCase())}"><button type="button" class="irow" ${attr} aria-pressed="${!!sel}">${thumb(o,'sm')}<span><b>${esc(o.name)}${newB(o)}</b><small>${esc(extra||subT(o))}</small></span></button><button type="button" class="inf" data-info="${o.id}" aria-label="Details for ${esc(o.name)}">i</button></div>`;
+
+/* ---------- item detail ---------- */
+let dstack=[];
+function dView(id){const o=IX[id];if(!o)return '';const rows=[],secs=[];
+ if(o.vb){const sib=IX[o.vb].vars.filter(x=>x!==id).map(x=>IX[x]);if(sib.length)secs.push(['Also comes in','<div class="links">'+sib.map(v=>`<button type="button" class="mb" style="--rc:${RAR[v.vt][1]}" data-info="${v.id}"><i></i>${RAR[v.vt][0]}</button>`).join('')+'</div>'])}
+ if(o.cat==='weapons'){const w=o.w,sl=slotsFor(w[0]);if(o.u)rows.push(['Based on',o.u.base],['Installed mods (locked)',o.u.mods||'Not documented yet'],['Where to find',o.u.src||'Not documented yet']);{const pw=POWER[w[0]];if(pw)rows.push(['Type',pw.type],['Fire mode',pw.fire],['Magazine',pw.mag],['Where to find',pw.src],[pw.t?'How to get':'On exfil',pw.exfil])}rows.push(['Class',w[1]],['Ammo',w[2]||'Not listed'],['Range band',RANGE[w[1]]],['Mod slots',sl.length?sl.join(', '):'None']);
+  if(NOMODS.includes(w[0]))secs.push(['Compatible mods','<p class="mute" style="margin:0">Mod compatibility for this new weapon isn’t documented yet – any chip fits.</p>']);
+  {const g=goldOf(w[0]);if(g.length)secs.push(['★ Gold mod – unique to this weapon','<div class="links">'+g.map(m=>mBtn(m)).join('')+'</div><p class="mute small" style="margin:8px 0 0">'+g.map(m=>esc(m.d)).join(' ')+'</p>']);else if(sl.length)secs.push(['★ Gold mod','<p class="mute" style="margin:0">No gold mod documented for this weapon yet.</p>'])}
+  sl.filter(s=>s!=='Chip').forEach(s=>secs.push([s+' mods ('+modsFor(w[0],s).length+')','<div class="links">'+byTier(modsFor(w[0],s)).map(m=>mBtn(m)).join('')+'</div>']));
+  if(sl.includes('Chip'))secs.push(['Chips','<p class="mute" style="margin:0">Any of the '+CHIPS.length+' chip mods fits.</p>'])}
+ if(o.cat==='mods'){rows.push(['Slot',o.m.s],['Fits',!o.m.ws.length?'Not documented yet – can’t be equipped here':o.m.ws.length===1?'1 weapon (exclusive)':o.m.ws.length+' weapons']);if(o.m.ws.length)secs.push(['Compatible weapons','<div class="links">'+o.m.ws.map(n=>`<button type="button" data-info="weapons:${slug(n)}">${esc(n)}</button>`).join('')+'</div>'])}
+ if(o.cat==='chips')rows.push(['Slot','Chip'],['Fits','Every weapon except the Biotoxic Disinjector'],['Added',o.nw?'Symbiosis update':'Earlier season']);
+ if(o.cat==='cores'){rows.push(['Shell',o.shell==='Shared'?'Any shell':o.shell],['Slots per loadout','2 cores']);if(o.shell!=='Shared')secs.push(['Shell','<div class="links"><button type="button" data-info="shells:'+slug(o.shell)+'">'+o.shell+'</button></div>'])}
+ if(o.cat==='implants'){rows.push(['Slot',o.slot]);if(o.named)rows.push(['Type','Named implant – fixed effect, stats grow with rarity']);else rows.push(['Type','Stat implant – one version per rarity (V1 Standard … V5 Prestige)'],['Stats',o.st||'Not listed yet']);rows.push(['Level Up','Some drops carry “Level Up”: after 4 successful exfils with it equipped, it turns into the next rarity'])}
+ if(o.cat==='perks')rows.push(['Slot',o.slot+' implants'],['How you get it','Rolls randomly on '+o.slot.toLowerCase()+' implants'],['Rarity',o.t.length?o.t.map(t=>RAR[t][0]).join(', ')+' only':'Any rarity']);
+ if(o.cat==='salvage')rows.push(['Value',cr(o.val)],['Salvage type',o.kind||'Not listed'],['Use','Faction upgrades, barters, crafting']);
+ if(o.cat==='chips')rows.push(['Since update 1.3.0','Every chip exists in one rarity only. The rarity shown is its lowest former tier (Bungie’s own example: Background Process is now Standard), and most chips now use their old Superior strength – check in game if unsure']);
+ if(o.cat==='flash'){rows.push(['Mode','Expedition only'],['Type',o.shell?'Contraband Flash Boost':'Flash Boost'],['Runner',o.shell||'Any shell']);if(o.fval)rows.push(['At this rarity',o.fval]);else if(o.fvals&&o.fvals.length)rows.push(['Values',o.fvals.join(' → ')]);rows.push(['How it works',o.shell?'Fixed Contraband boost for this shell – no rarity steps':'Pick 1 of 3 from chests, tough enemies and objectives. Up to 6 equipped; picking the same boost again raises its rarity, up to Superior. All are sold when the run series ends'])}
+ if(o.cat==='valuables')rows.push(['Value',cr(o.val)],['Type',o.kind],['On exfil',o.kind==='Trinket'?'Effect triggers when you exfil with it':'Sold automatically for credits']);
+ if(o.cat==='shields')rows.push(['Slot','Shield']);
+ if(o.cat==='backpacks')rows.push(['Extra inventory','+'+o.size+' slots'],['Perk',o.name.includes('Base')?'None':o.name.includes('Ammo')?'Ammo':o.name.includes('Med')?'Healing':'Stealth']);
+ if(o.cat==='equipment')rows.push(['Slot','Equipment'],['Added',o.nw?'Symbiosis update':'Earlier season']);
+ if(o.cat==='shells'){const s=o.s;rows.push(['Role',s.r]);secs.push(['Prime · '+s.p[0],`<p style="margin:0">${s.p[1]}</p>`],['Tactical · '+s.ta[0],`<p style="margin:0">${s.ta[1]}</p>`]);s.tr.forEach(t=>secs.push(['Trait · '+t[0],`<p style="margin:0">${t[1]}</p>`]));
+  const own=CORES[s.n];secs.push(['Shell cores',own?'<div class="links">'+own.map(c=>`<button type="button" data-info="cores:${slug(c[0])}">${esc(c[0])}</button>`).join('')+'</div>':'<p class="mute" style="margin:0">No shell-specific cores listed yet – shared cores work.</p>'])}
+ const c=CAT[o.cat],tc=tcol(o);
+ const tierRow=o.t?`<tr><td class="mute">Rarity</td><td><span class="rch">${o.cat==='weapons'&&POWER[o.name]&&!POWER[o.name].t?'<span>Not listed</span>':o.cat==='weapons'&&!o.u&&!o.pw?'<span>Set by installed mods</span>':o.u&&!o.t.length?'<span>Not listed yet</span>':o.t.map(i=>`<span style="--r:${RAR[i][1]}"><i></i>${RAR[i][0]}</span>`).join('')}</span></td></tr>`:`<tr><td class="mute">Rarity</td><td>Not listed</td></tr>`;
+ return `<div class="dhero">${thumb(o,'lg')}<div class="dtag"><span class="badge" style="background:${tc}">${top(o)!=null&&(o.cat!=='weapons'||o.u||o.pw)?RAR[top(o)][0]:c[0].replace(/s$/,'')}</span>${esc(o.sub)}${newB(o)}</div><h3 class="dname">${esc(o.name)}</h3>${o.desc?`<p class="ddesc">${esc(o.desc)}</p>`:''}</div>
+ <p class="sec">Details</p><table class="dt"><tbody>${o.cat==='shells'?'':tierRow}${rows.map(r=>`<tr><td class="mute">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+ ${secs.map(s=>`<p class="sec">${s[0]}</p>${s[1]}`).join('')}
+ ${o.cat==='flash'?'<p class="small mute" style="margin:14px 0 0">Flash Boosts are picked up during an Expedition run, so they aren’t part of a loadout. Values come from community data and can change with patches.</p>':o.cat==='salvage'||o.cat==='valuables'?'<p class="small mute" style="margin:14px 0 0">Loot item – it isn’t part of a loadout. Values are base credit values and can change with patches.</p>':`<button type="button" class="btn w" data-add="${o.id}" style="margin-top:14px">+ Add to loadout</button>`}`}
+function dPaint(){const id=dstack[dstack.length-1];if(!id)return closeL('detail');const o=IX[id];$('#d-t').textContent=CAT[o.cat][0];let html=dView(id);if(o.exp)html=html.replace(/(<h3 class="dname">)([\s\S]*?)(<\/h3>)/,'$1$2 <span class="xo">(Expedition only)</span>$3');if(dI[dI.length-1])html=html.replace('<h3 class="dname">','<div class="dnrow"><h3 class="dname">').replace('</h3>',`</h3><a class="wk" href="${WIKI+encodeURIComponent(o.name)}" target="_blank" rel="noopener" aria-label="View ${esc(o.name)} on the Marathon fandom wiki">Wiki <span aria-hidden="true">↗</span></a></div>`);const has=PIC.has(id);html+=`<div class="picbar"><label class="btn o w" for="picf">${has?'Change picture':'Add your own picture'}</label>${has?'<button type="button" class="btn g w" data-picdel="1">Remove picture</button>':''}<input type="file" id="picf" accept="image/*" hidden></div><p class="small mute" style="margin:8px 0 0">Stays on this device only – pictures you add are never uploaded or shared with the app.</p>`;$('#d-b').innerHTML=html;$('#d-b').scrollTop=0}
+/* ---------- own pictures (this device only) ---------- */
+const PIC=new Map();let pdb=null;
+const pOpen=()=>new Promise(res=>{try{const r=indexedDB.open('mc-pics',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+async function picsLoad(){pdb=await pOpen();if(!pdb)return;try{const rq=pdb.transaction('p').objectStore('p').openCursor();rq.onsuccess=()=>{const c=rq.result;if(c){if(typeof c.value==='string'&&c.value.startsWith('data:image/'))PIC.set(c.key,c.value);c.continue()}else if(PIC.size)rerenderAll()}}catch(e){}}
+function picPut(id,url){PIC.set(id,url);try{pdb&&pdb.transaction('p','readwrite').objectStore('p').put(url,id)}catch(e){}}
+function picDel(id){PIC.delete(id);try{pdb&&pdb.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+const shrink=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#16161a';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.86))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)});
+function rerenderAll(){if(typeof cur==='undefined')return;renderZones();if(cur==='build')renderBuild();if(cur==='database')renderDB();rerender()}
+let dI=[];const WIKI='https://marathonthegame.fandom.com/wiki/Special:Search?query=';
+function info(id,vi){if(!IX[id])return;dstack.push(id);dI.push(!!vi);dPaint();if(!$('#detail').classList.contains('on'))openL('detail')}
+$('#d-b').addEventListener('change',async e=>{if(e.target.id!=='picf'||!e.target.files[0])return;const id=dstack[dstack.length-1];try{picPut(id,await shrink(e.target.files[0]));dPaint();rerenderAll();toast('Picture added on this device')}catch(err){toast('That image couldn’t be read')}});
+$('#d-b').addEventListener('click',e=>{if(e.target.closest('[data-picdel]')){const id=dstack[dstack.length-1];picDel(id);dPaint();rerenderAll();toast('Picture removed')}});
+const dBack=()=>{dstack.pop();dI.pop();dstack.length?dPaint():closeL('detail')};
+$('#d-bk').onclick=dBack;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(b){e.preventDefault();info(b.dataset.info,b.classList.contains('inf')||!!b.closest('#dbout'))}});
+
+/* ---------- add to loadout ---------- */
+function ask(title,opts,note){$('#a-t').textContent=title;$('#a-b').innerHTML=(note?`<p class="mute" style="margin:0">${note}</p>`:'')+opts.map((o,i)=>`<button type="button" class="irow" data-opt="${i}"><span><b>${esc(o.l)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}</span><span class="chev">›</span></button>`).join('');$('#a-b').onclick=e=>{const b=e.target.closest('[data-opt]');if(!b)return;closeL('act');opts[+b.dataset.opt].f()};openL('act')}
+function done(msg){all();closeL('detail');closeL('sheet');toast(msg+' – save to keep it');go('build')}
+function addTo(id){const o=IX[id],nm=o.name;const wl=i=>(i?'Secondary':'Primary')+' · '+B.w[i].n;
+ if(o.cat==='weapons')return ask('Equip '+nm,[0,1].map(i=>({l:i?'Secondary':'Primary',s:'Replaces '+B.w[i].n,f:()=>{B.w[i]={n:nm,m:{}};done(nm+' equipped')}})));
+ if(o.cat==='mods'){const ok=[0,1].filter(i=>modsFor(B.w[i].n,o.m.s).some(m=>m.n===nm));
+  if(!o.m.ws.length)return toast('No weapon is documented for this mod yet');if(!ok.length)return ask('Equip '+nm,o.m.ws.slice(0,8).map(n=>({l:'Show '+n,s:'Compatible weapon',f:()=>info('weapons:'+slug(n))})),'Neither of your current weapons takes this mod.');
+  return ask('Equip '+nm,ok.map(i=>({l:wl(i),s:B.w[i].m[o.m.s]?'Replaces '+B.w[i].m[o.m.s].n:o.m.s+' slot is empty',f:()=>{B.w[i].m[o.m.s]={n:nm};done(nm+' equipped')}})))}
+ if(o.cat==='chips'){const ok=[0,1].filter(i=>B.w[i].n!=='Biotoxic Disinjector');return ask('Equip '+nm,ok.map(i=>({l:wl(i),s:B.w[i].m.Chip?'Replaces '+B.w[i].m.Chip.n:'Chip slot is empty',f:()=>{B.w[i].m.Chip={n:nm};done(nm+' equipped')}})))}
+ if(o.cat==='cores'){const sw=o.shell!=='Shared'&&o.shell!==B.shell;
+  return ask('Equip '+nm,[0,1].map(i=>({l:(sw?'Switch to '+o.shell+' · ':'')+'Core '+(i+1),s:B.cores[i]?'Replaces '+B.cores[i]:'Empty slot',f:()=>{if(sw)setShell(o.shell);B.cores[i]=nm;done(nm+' equipped')}})),sw?nm+' only works on '+o.shell+'.':'')}
+ if(o.cat==='implants'){B.imp[o.slot]=nm;return done(nm+' equipped')}
+ if(o.cat==='shields'){B.sh=nm;return done(nm+' equipped')}
+ if(o.cat==='backpacks'){B.pk=nm;return done(nm+' equipped')}
+ if(o.cat==='equipment'){B.eq=nm;return done(nm+' equipped')}
+ if(o.cat==='shells'){setShell(nm);return done('Switched to '+nm)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addTo(b.dataset.add)});
+function setShell(n){B.shell=n;const ok=(CORES[n]||[]).concat(CORES.Shared).map(c=>c[0]);B.cores=B.cores.map(c=>ok.includes(c)?c:'')}
+
+/* ---------- loadouts ---------- */
+let lt='mine';
+function strip(b){return [find('weapons',b.w[0].n),find('weapons',b.w[1].n),b.sh&&fv('shields',b.sh,rk(b,'sh')),fv('backpacks',b.pk,rk(b,'pk')),b.eq&&fv('equipment',b.eq,rk(b,'eq'))].filter(Boolean).map(o=>thumb(o,'sm')).join('')}
+function lcard(b,i,preset){const s=shellOf(b.shell);
+ return `<article class="lbig"><button type="button" class="lhead" data-open="${i}" data-preset="${preset?1:''}" aria-label="Open ${esc(b.name)}">${avatar(s,1)}<span class="t"><b>${esc(b.name)}</b><small>${s.n} · ${s.r}</small></span>${preset?'':'<span class="badge">Active</span>'}</button><div class="strip">${strip(b)}</div></article>`}
+function lrow(b,i,preset){const s=shellOf(b.shell);
+ return `<div class="lrow"><button type="button" class="lr" data-open="${i}" data-preset="${preset?1:''}"><span class="av">${avatar(s)}</span><span><b>${esc(b.name)}</b><small>${s.n} · ${s.r}${preset&&b.note?' · '+esc(b.note):''}</small></span></button><button type="button" class="more" data-menu="${i}" data-preset="${preset?1:''}" aria-label="More for ${esc(b.name)}">⋯</button></div>`}
+function renderLoadouts(){document.querySelectorAll('[data-lt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lt===lt));
+ let html='';
+ if(lt==='mine'){if(!builds.length)html='<p class="empty">No loadouts yet. Create one below.</p>';else{const ai=Math.max(0,builds.findIndex(b=>b.id===activeId));html=lcard(builds[ai],ai)+builds.map((b,i)=>i===ai?'':lrow(b,i)).join('')}}
+ else if(lt==='presets')html=PRESETS.map((p,i)=>lrow(nb(clone(p)),i,1)).join('');
+ else html=`<p class="mute" style="margin:0 0 10px">Paste an export code from a friend (or from another device) to add that loadout.</p><textarea class="code" id="imp" placeholder="LL1:…" aria-label="Export code" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea><button type="button" class="btn w" id="impgo" style="margin-top:10px">Import loadout</button><p class="small mute" style="margin:10px 0 0;text-align:center">App version 3</p>`;
+ $('#lgrid').innerHTML=html;
+ $('#newL').hidden=lt!=='mine';$('#presetNote').hidden=lt!=='presets';
+ const a=builds.find(b=>b.id===activeId);$('#activeLbl').textContent=a?'Active: '+a.name:''}
+document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{lt=b.dataset.lt;renderLoadouts()});
+const enc=b=>{const c=clone(b);delete c.id;return 'LL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(c))))};
+const dec=s=>{s=String(s||'');const m=s.match(/LL1\s*:\s*([A-Za-z0-9+/=_\-\s]+)/i);let c=(m?m[1]:s).replace(/\s+/g,'').replace(/-/g,'+').replace(/_/g,'/');c=c.replace(/=+$/,'');while(c.length%4)c+='=';const o=JSON.parse(decodeURIComponent(escape(atob(c))));if(!o||!Array.isArray(o.w))throw new Error('bad');return o};
+let sumRef=null,readyB=null;
+function openSum(i,preset){sumRef={preset:!!preset,i:+i,id:preset?null:builds[+i].id};go('sum')}
+function menu(i,preset){const b=preset?nb(clone(PRESETS[i])):builds[i];
+ if(preset)return ask(b.name,[{l:'Use preset',s:'Adds it to My loadouts',f:()=>{const p=nb(clone(PRESETS[i]));p.id=nid();builds.push(p);activeId=p.id;keep();renderLoadouts();toast(p.name+' added to your loadouts')}},{l:'Edit a copy',s:'Opens the builder',f:()=>{const p=nb(clone(PRESETS[i]));p.id=nid();B=p;draft();go('build')}}]);
+ ask(b.name,[{l:'Open',f:()=>openSum(i)},{l:'Edit',f:()=>{B=nb(clone(builds[i]));draft();go('build')}}].concat(b.id===activeId?[]:[{l:'Set active',f:()=>{activeId=b.id;keep();renderLoadouts();toast(b.name+' is now active')}}]).concat([
+  {l:'Duplicate',f:()=>{const c=clone(b);c.id=nid();c.name=(c.name+' copy').slice(0,40);builds.splice(i+1,0,c);keep();renderLoadouts()}},
+  {l:'Share / export',f:()=>{readyB=clone(b);go('ready')}},
+  {l:'Delete',s:'You can undo right after',f:()=>{const gone=builds.splice(i,1)[0];if(gone.id===activeId&&builds.length)activeId=builds[0].id;keep();renderLoadouts();toast(gone.name+' deleted',()=>{builds.splice(i,0,gone);keep();renderLoadouts()})}}]))}
+$('#lgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.open!=null)return openSum(d.open,d.preset);
+ if(d.menu!=null)return menu(+d.menu,!!d.preset);
+ if(b.id==='impgo'){try{const x=nb(dec($('#imp').value));x.id=nid();builds.push(x);keep();lt='mine';renderLoadouts();toast('“'+x.name+'” imported')}catch(err){toast(/LL1/i.test($('#imp').value)?'Code is incomplete – copy it again in full':'No export code found – it starts with LL1:')}}});
+$('#newL').onclick=$('#lnew').onclick=()=>{B=nb(null);B.name='Loadout '+(builds.length+1);draft();go('build')};
+
+/* ---------- summary & ready ---------- */
+function renderSum(){setTimeout(()=>setSync(CS.state));const r=sumRef;let b=null,idx=-1;
+ if(r&&r.preset)b=nb(clone(PRESETS[r.i]));else if(r){idx=builds.findIndex(x=>x.id===r.id);b=builds[idx]}
+ if(!b){go('loadouts');return}
+ const s=shellOf(b.shell),on=!r.preset&&b.id===activeId;
+ const tot=b.w.reduce((a,x)=>a+slotsFor(x.n).length,0),fil=b.w.reduce((a,x)=>a+Object.keys(x.m).length,0);
+ const cf=b.cores.filter(Boolean).length,imf=Object.values(b.imp).filter(Boolean).length,gf=[b.sh,b.pk,b.eq].filter(Boolean).length;
+ const bar=(n,m)=>`<span class="bars"><i style="width:${m?Math.round(n/m*100):0}%"></i></span>${n}/${m}`;
+ const key=[['Primary',find('weapons',b.w[0].n)],['Secondary',find('weapons',b.w[1].n)],['Core 1',b.cores[0]&&fv('cores',b.cores[0],rk(b,'c0'))],['Core 2',b.cores[1]&&fv('cores',b.cores[1],rk(b,'c1'))],['Shield',b.sh&&fv('shields',b.sh,rk(b,'sh'))],['Backpack',fv('backpacks',b.pk,rk(b,'pk'))]].filter(x=>x[1]);
+ $('#v-sum').innerHTML=`<div class="vh"><a class="ib" href="#loadouts" aria-label="Back" style="color:inherit;text-decoration:none">‹</a><span style="flex:1"></span>${r.preset?'':`<button class="ib" type="button" data-sact="edit" aria-label="Edit loadout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`}</div>
+ <div class="sumh"><div><h2>${esc(b.name)}</h2><p class="mute" style="margin:4px 0 0;font-weight:600">${s.n} · ${s.r}${r.preset?' · Preset':''}</p></div>${on?'<span class="badge">Active</span>':''}</div>
+ <div class="sstrip">${[find('shells',s.n),find('weapons',b.w[0].n),find('weapons',b.w[1].n),b.sh&&fv('shields',b.sh,rk(b,'sh')),fv('backpacks',b.pk,rk(b,'pk'))].map(o=>o?`<button type="button" style="border:0;padding:0;background:none" data-info="${o.id}" aria-label="${esc(o.name)}">${thumb(o)}</button>`:thumb(null)).join('')}</div>
+ <p class="syncLbl" data-s="${CS.state}" style="margin:12px 0 0">${SYNC[CS.state]}</p><p class="sec">Build status</p><table class="ov"><tbody><tr><td class="mute">Weapon mods</td><td>${bar(fil,tot)}</td></tr><tr><td class="mute">Cores</td><td>${bar(cf,2)}</td></tr><tr><td class="mute">Implants</td><td>${bar(imf,3)}</td></tr><tr><td class="mute">Gear</td><td>${bar(gf,3)}</td></tr></tbody></table>
+ <p class="sec">Key items</p><div class="list">${key.map(([l,o])=>`<button type="button" class="irow" data-info="${o.id}">${thumb(o,'sm')}<span><b>${esc(o.name)}</b><small>${l} · ${esc(subT(o))}</small></span><span class="chev">›</span></button>`).join('')}</div>
+ <div class="sfoot" style="position:static">${r.preset?`<button type="button" class="btn w" data-sact="use">Use preset</button><button type="button" class="btn o w" data-sact="copy">Edit a copy</button>`:`<button type="button" class="btn w" data-sact="edit">Edit loadout</button><button type="button" class="btn o w" data-sact="share">Share loadout</button>${on?'':'<button type="button" class="btn g w" data-sact="active">Set active</button>'}`}</div>`}
+$('#v-sum').addEventListener('click',e=>{const b=e.target.closest('[data-sact]');if(!b)return;const a=b.dataset.sact,r=sumRef;
+ if(a==='use'){const p=nb(clone(PRESETS[r.i]));p.id=nid();builds.push(p);activeId=p.id;keep();sumRef={preset:false,id:p.id};renderSum();toast(p.name+' added to your loadouts')}
+ if(a==='copy'){const p=nb(clone(PRESETS[r.i]));p.id=nid();B=p;draft();go('build')}
+ const bb=builds.find(x=>x.id===(r&&r.id));if(!bb)return;
+ if(a==='edit'){B=nb(clone(bb));draft();go('build')}
+ if(a==='share'){readyB=clone(bb);go('ready')}
+ if(a==='active'){activeId=bb.id;keep();renderSum();toast(bb.name+' is now active')}});
+function renderReady(){const b=readyB;if(!b){go('loadouts');return}
+ $('#v-ready').innerHTML=`<div class="ready"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>Loadout ready!</h2><p>“${esc(b.name)}” is saved. Share it as text or as an export code that anyone can import here.</p>
+ <div class="rb">${navigator.share?'<button type="button" class="btn w" data-ract="share">Share…</button>':''}<button type="button" class="btn o w" data-ract="text">Copy as text</button><button type="button" class="btn o w" data-ract="code">Copy export code</button><button type="button" class="btn w" data-ract="done">Done</button></div></div>`}
+$('#v-ready').addEventListener('click',async e=>{const b=e.target.closest('[data-ract]');if(!b)return;const a=b.dataset.ract;
+ if(a==='done'){const i=builds.findIndex(x=>x.id===readyB.id);if(i>=0){sumRef={preset:false,id:readyB.id};go('sum')}else go('loadouts');return}
+ if(a==='share'){try{await navigator.share({title:readyB.name,text:txt(readyB)+'\n\nImport code:\n'+enc(readyB)})}catch(x){}return}
+ const s=a==='text'?txt(readyB):enc(readyB);try{await navigator.clipboard.writeText(s);toast(a==='text'?'Copied as text':'Export code copied')}catch(x){ask('Copy this',[],`<textarea class="code" readonly autocapitalize="off" autocorrect="off" spellcheck="false">${esc(s)}</textarea>`)}});
+
+/* ---------- builder ---------- */
+function row(key,label,o,sub,rm){return `<div class="srow"><button type="button" class="sb" data-slot="${key}">${thumb(o)}<span><small>${label}</small><b class="${o?'':'e'}">${o?esc(o.name):'Empty – tap to choose'}</b>${sub||''}</span><span class="chev">›</span></button>${rm&&o?`<button type="button" class="x" data-clear="${key}" aria-label="Remove ${label}">×</button>`:''}</div>`}
+function renderBuild(){const s=shellOf(B.shell);
+ $('#who').innerHTML=`<div class="pic">${avatar(s,1)}<b>${esc(B.name||'My Build')}</b></div><div class="in"><label class="f">Loadout name<input id="bname" maxlength="40" value="${esc(B.name)}"></label>
+ <div><span class="small mute" style="font-weight:700">Shell · ${s.r}</span><div class="shellbar" role="group" aria-label="Choose shell">${SHELLS.map(x=>`<button type="button" data-shell="${x.n}" aria-pressed="${x.n===B.shell}"><span class="a">${avatar(x)}</span>${x.n}</button>`).join('')}</div>
+ <button type="button" class="links" style="border:0;background:none;padding:0" data-info="shells:${slug(s.n)}"><span class="small" style="color:var(--lime);font-weight:700">${s.n} details ›</span></button></div>
+ <ul class="checks">${checks().map(c=>`<li class="${c[0]}">${c[1]}</li>`).join('')}</ul></div>`;
+ const wsub=i=>{const x=B.w[i],sl=slotsFor(x.n);return `<em>${wOf(x.n)[1]} · ${Object.keys(x.m).length}/${sl.length} mods – tap for workbench</em><span class="mchips">${sl.map(k=>x.m[k]?`<span style="box-shadow:inset 3px 0 0 ${tcol(k==='Chip'?fv('chips',x.m[k].n,x.m[k].t):fv('mods',x.m[k].n,x.m[k].t))}">${esc(x.m[k].n)}</span>`:`<span class="off">+ ${k}</span>`).join('')}</span>`};
+ $('#slots').innerHTML=`<p class="sec">Weapons</p>${row('wb0','Primary',find('weapons',B.w[0].n),wsub(0))}${row('wb1','Secondary',find('weapons',B.w[1].n),wsub(1))}
+ <p class="sec">Cores<span>${s.n} + shared</span></p>${[0,1].map(i=>row('c'+i,'Core '+(i+1),B.cores[i]&&fv('cores',B.cores[i],rk(B,'c'+i)),'',1)).join('')}
+ <p class="sec">Implants</p>${Object.keys(IMPL).map(k=>row('i'+k,k,B.imp[k]&&fv('implants',B.imp[k],rk(B,'i'+k)),'',1)).join('')}
+ <p class="sec">Gear</p>${row('sh','Shield',B.sh&&fv('shields',B.sh,rk(B,'sh')),'',1)}${row('pk','Backpack',fv('backpacks',B.pk,rk(B,'pk')),'',0)}${row('eq','Equipment',B.eq&&fv('equipment',B.eq,rk(B,'eq')),'',1)}
+ <p class="sec">Flash Boosts<span>(Expedition only) · ${B.fb.filter(Boolean).length}/6</span></p>${[0,1,2,3,4,5].map(i=>row('f'+i,'Boost '+(i+1),B.fb[i]&&fv('flash',B.fb[i],rk(B,'f'+i)),'',1)).join('')}`;
+ $('#cons').innerHTML=[['patch','Patch Kits','Restore health',20],['shield','Shield Charges','Recharge your shield',20],['revive','Self-Revive','Get yourself back up',3]].map(c=>`<div class="crow"><span><b>${c[1]}</b><small class="mute" style="display:block">${c[2]}</small></span><div class="step"><button type="button" data-st="${c[0]}" data-d="-1" aria-label="Fewer ${c[1]}">−</button><input type="number" min="0" max="${c[3]}" data-cn="${c[0]}" value="${+B.cons[c[0]]||0}" aria-label="${c[1]}"><button type="button" data-st="${c[0]}" data-d="1" aria-label="More ${c[1]}">+</button></div></div>`).join('');
+ const sel=$('#who .shellbar [aria-pressed=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'center'})}
+const all=()=>{draft();if(cur==='build')renderBuild()};
+$('#v-build').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.shell){setShell(d.shell);all();return}
+ if(d.slot){openS(d.slot.startsWith('wb')?'wb:'+d.slot[2]:'pick:'+d.slot,b);return}
+ if(d.clear){const k=d.clear;if(k[0]==='c')B.cores[+k[1]]='';else if(k[0]==='i')B.imp[k.slice(1)]='';else if(k==='sh')B.sh='';else if(k==='eq')B.eq='';else if(k[0]==='f'){B.fb[+k[1]]='';if(B.rar)delete B.rar[k]}all();return}
+ if(d.st){const k=d.st,mx=k==='revive'?3:20;B.cons[k]=Math.max(0,Math.min(mx,(+B.cons[k]||0)+(+d.d)));all();return}
+ if(d.act==='save'){const i=builds.findIndex(x=>x.id===B.id);if(i>=0)builds[i]=clone(B);else builds.push(clone(B));if(!activeId)activeId=B.id;keep();readyB=clone(B);go('ready');return}
+ if(d.act==='copy'){try{await navigator.clipboard.writeText(txt());toast('Loadout copied as text')}catch(x){toast('Copying isn’t allowed here')}}
+ if(d.act==='new'){B=nb(null);B.name='Loadout '+(builds.length+1);all();toast('Started a new loadout')}});
+$('#v-build').addEventListener('input',e=>{const t=e.target;if(t.id==='bname'){B.name=t.value.slice(0,40);const h=$('#who .pic b');if(h)h.textContent=B.name||'My Build';draft()}
+ if(t.dataset.cn){const k=t.dataset.cn,mx=k==='revive'?3:20;B.cons[k]=Math.max(0,Math.min(mx,+t.value||0));draft()}});
+
+/* ---------- sheet: pickers & workbench ---------- */
+let stack=[],opener=null,pf='';
+const LBL={w0:'Primary',w1:'Secondary',c0:'Core 1',c1:'Core 2',iHead:'Head implant',iTorso:'Torso implant',iLegs:'Legs implant',sh:'Shield',pk:'Backpack',eq:'Equipment',f0:'Flash Boost 1',f1:'Flash Boost 2',f2:'Flash Boost 3',f3:'Flash Boost 4',f4:'Flash Boost 5',f5:'Flash Boost 6'};
+function sView(v){const [t,k]=v.split(':');
+ if(t==='wb'){const i=+k,x=B.w[i],o=find('weapons',x.n),sl=slotsFor(x.n);
+  return [(i?'Secondary':'Primary')+' · Workbench',`<div class="wsum">${thumb(o)}<span style="flex:1"><b>${esc(x.n)}</b><small class="mute">${esc(o.sub)}</small></span><button type="button" class="inf" style="width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s2);font-weight:800" data-info="${o.id}" aria-label="Weapon details">i</button></div>
+  <button type="button" class="btn g w" data-go="pick:w${i}">Change weapon</button>
+  ${NOMODS.includes(x.n)?'<p class="mute" style="margin:0">Mod compatibility for this new weapon isn’t documented yet, so only chips are shown.</p>':''}
+  ${sl.length?sbox('Search mods for this weapon')+sl.map(s=>{const list=s==='Chip'?modsFor(x.n,s):byTier(modsFor(x.n,s)),c=x.m[s];return `<p class="ogrp">${ico(s)}${s}<span>${c?'Equipped: '+esc(c.n):list.length+' option'+(list.length===1?'':'s')}</span></p>`+list.flatMap(m=>{const b0=s==='Chip'?find('chips',m.n):find('mods',m.n),vs=varsOf(b0).slice().reverse();return vs.map(it=>({m,it}))}).map(({m,it})=>{const on=!!(c&&c.n===m.n&&(c.t!=null?c.t===it.vt:it===varsOf(find(s==='Chip'?'chips':'mods',m.n)).slice(-1)[0]));return pickRow(it,on,`data-mod="${esc(m.n)}" data-ms="${s}"${it.vt!=null?` data-mt="${it.vt}"`:''}`,(s!=='Chip'&&mTop(m)===4?'★ Unique gold mod · ':'')+(tname(it)?tname(it)+' · ':'')+(m.d||NA))}).join('')}).join(''):'<p class="mute">This weapon has no mod slots.</p>'}
+  ${Object.keys(x.m).length?'<button type="button" class="btn g w" data-clrm="1">Remove all mods</button>':''}`]}
+ if(t==='flt'){const n=tmpR.size+(tmpS?1:0);return ['Filters',`<p class="sec" style="margin:0">Rarity</p>${RAR.map((r,i)=>`<button type="button" class="ck" data-fr="${i}" aria-pressed="${tmpR.has(i)}" style="--r:${r[1]}"><i class="d"></i>${r[0]}<span class="box">${tmpR.has(i)?'✓':''}</span></button>`).join('')}
+  <p class="sec">Shell compatibility <span>cores</span></p><div class="chips" style="flex-wrap:wrap">${['',...SHELLS.map(s=>s.n)].map(s=>`<button type="button" data-fs="${s}" aria-pressed="${tmpS===s}">${s||'Any shell'}</button>`).join('')}</div>
+  <div class="sfoot"><button type="button" class="btn w" data-fapply="1">Apply filters${n?' ('+n+')':''}</button><button type="button" class="btn g w" data-freset="1">Reset</button></div>`]}
+ if(t==='pick'){let list=[],sel='',groups=null;
+  if(k[0]==='w'){list=IT.filter(o=>o.cat==='weapons');sel=B.w[+k[1]].n;groups=[...new Set(W.map(w=>w[1]))]}
+  else if(k[0]==='c'){list=IT.filter(o=>o.cat==='cores'&&(o.shell===B.shell||o.shell==='Shared'));sel=B.cores[+k[1]]}
+  else if(k[0]==='i'){list=IT.filter(o=>o.cat==='implants'&&o.slot===k.slice(1));sel=B.imp[k.slice(1)]}
+  else if(k[0]==='f'){const other=B.fb.filter((v,j)=>v&&j!==+k[1]);list=IT.filter(o=>o.cat==='flash'&&(!o.shell||o.shell===B.shell)&&!other.includes(o.name));sel=B.fb[+k[1]];groups=[B.shell+' only · Contraband','Expedition boost']}
+  else if(k==='sh'){list=IT.filter(o=>o.cat==='shields');sel=B.sh}
+  else if(k==='pk'){list=IT.filter(o=>o.cat==='backpacks');sel=B.pk;groups=['+8 slots','+16 slots','+24 slots']}
+  else if(k==='eq'){list=IT.filter(o=>o.cat==='equipment');sel=B.eq}
+  if(pf==null){const r=rk(B,k),c=list.filter(o=>o.name===sel);pf=((r!=null&&c.find(o=>o.vt===r))||c[c.length-1]||{}).id||''}
+  const rowsOf=l=>l.map(o=>pickRow(o,o.id===pf,`data-pick="${o.id}"`)).join('');
+  const body=groups?groups.map(g=>{const l=list.filter(o=>k[0]==='w'?o.w[1]===g:o.sub===g);return l.length?`<p class="ogrp">${esc(g)}<span>${l.length}</span></p>`+rowsOf(l):''}).join(''):rowsOf(list);
+  const top=stack.length<2?`<label class="f">Select a slot<select data-slotsel>${Object.entries(LBL).map(([kk,l])=>`<option value="${kk}"${kk===k?' selected':''}>${l}</option>`).join('')}</select></label><p class="sec" style="margin:6px 0 0">Choose an item</p>`:'';
+  return ['Loadout builder',top+(list.length>6?sbox('Search '+LBL[k].toLowerCase()+'s'):'')+(k[0]==='c'&&!CORES[B.shell]?`<p class="mute" style="margin:0">${B.shell==='Rook'?'Rook drops in without a loadout, so it has no own cores.':'No '+B.shell+'-specific cores are listed yet – shared cores work.'}</p>`:'')+body+`<div class="sfoot"><button type="button" class="btn w" data-apply="1"${pf?'':' disabled style="opacity:.5"'}>Add to loadout</button></div>`]}
+ return ['',''];}
+function sPaint(keep){const v=stack[stack.length-1];if(!v)return;const st=$('#sh-b').scrollTop,q=($('#sh-b [data-q]')||{}).value||'';const [t,h]=sView(v);$('#sh-t').textContent=t;$('#sh-b').innerHTML=h;$('#sh-bk').hidden=stack.length<2;
+ if(keep){const i=$('#sh-b [data-q]');if(i&&q){i.value=q;filterIn($('#sh-b'),q)}$('#sh-b').scrollTop=st}else $('#sh-b').scrollTop=0}
+function openS(v,el){opener=el||null;stack=[v];pf=null;sPaint();openL('sheet')}
+const sBack=()=>{if(stack.length>1){stack.pop();sPaint()}else{closeL('sheet');if(opener&&document.body.contains(opener))opener.focus()}};
+$('#sh-bk').onclick=sBack;
+$('#sheet').addEventListener('input',e=>{if(e.target.hasAttribute('data-q'))filterIn($('#sh-b'),e.target.value.trim())});
+$('#sheet').addEventListener('change',e=>{if(e.target.hasAttribute('data-slotsel')){stack=['pick:'+e.target.value];pf=null;sPaint()}});
+$('#sh-b').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.info)return;const d=b.dataset,v=stack[stack.length-1]||'',[t,k]=v.split(':');
+ if(d.fr!=null){const i=+d.fr;tmpR.has(i)?tmpR.delete(i):tmpR.add(i);sPaint(true);return}
+ if(d.fs!=null){tmpS=d.fs;sPaint(true);return}
+ if(d.freset){tmpR=new Set();tmpS='';sPaint(true);return}
+ if(d.fapply){dbR=new Set(tmpR);dbShell=tmpS;closeL('sheet');renderDB();return}
+ if(d.go){stack.push(d.go);pf=null;sPaint();return}
+ if(d.clrm){B.w[+k].m={};all();sPaint(true);return}
+ if(d.mod!=null){const x=B.w[+k],s=d.ms,t=d.mt!=null?+d.mt:undefined;if(x.m[s]&&x.m[s].n===d.mod&&x.m[s].t===t)delete x.m[s];else x.m[s]=t!=null?{n:d.mod,t}:{n:d.mod};all();sPaint(true);return}
+ if(d.pick){pf=d.pick;$('#sh-b').querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pick===pf));const ap=$('#sh-b [data-apply]');if(ap){ap.disabled=false;ap.style.opacity=''}return}
+ if(d.apply){const o=IX[pf];if(!o)return;
+  if(k[0]==='w'){const i=+k[1];if(B.w[i].n!==o.name)B.w[i]={n:o.name,m:{}};all();if(stack.length>1){stack.pop();sPaint()}else closeL('sheet');return}
+  B.rar=B.rar||{};if(o.vt!=null)B.rar[k]=o.vt;else delete B.rar[k];
+  if(k[0]==='c')B.cores[+k[1]]=o.name;else if(k[0]==='i')B.imp[k.slice(1)]=o.name;else if(k==='sh')B.sh=o.name;else if(k==='pk')B.pk=o.name;else if(k==='eq')B.eq=o.name;else if(k[0]==='f')B.fb[+k[1]]=o.name;
+  all();closeL('sheet')}});
+
+/* ---------- database ---------- */
+let dbCat='all',dbSub='',dbR=new Set(),dbShell='',tmpR=null,tmpS='';
+const SUBS={flash:o=>o.shell?'Contraband':'Standard',weapons:o=>o.u?'Unique':o.w[1],mods:o=>o.m.s,cores:o=>o.shell,implants:o=>o.slot+(o.named?' · named':' · stat'),backpacks:o=>'+'+o.size+' slots',valuables:o=>o.kind,salvage:o=>RAR[o.t[0]][0]};
+const filtering=q=>dbCat!=='all'||q||dbR.size||dbShell;
+let dbSort='def';const topT=o=>o&&o.t&&o.t.length?Math.max(...o.t):-1;
+function renderDB(){const q=$('#dbq').value.trim();$('#dbx').hidden=!q;const n=dbR.size+(dbShell?1:0);$('#dbfn').hidden=!n;$('#dbfn').textContent=n;
+ $('#dbcats').innerHTML=[['all','All']].concat(Object.entries(CAT).map(([k,v])=>[k,v[0]])).map(c=>`<button type="button" data-cat="${c[0]}" aria-pressed="${dbCat===c[0]}">${c[1]}</button>`).join('');
+ const sel=$('#dbcats [aria-pressed=true]');if(sel)sel.scrollIntoView({block:'nearest',inline:'center'});
+ const fn=SUBS[dbCat];const subs=fn?[...new Set(IT.filter(o=>o.cat===dbCat).map(fn))]:[];
+ $('#dbsub').hidden=!subs.length;$('#dbsub').innerHTML=subs.length?['',...subs].map(s=>`<button type="button" data-sub="${esc(s)}" aria-pressed="${dbSub===s}">${s?esc(s):'Any'}</button>`).join(''):'';
+ if(!filtering(q)){$('#dbout').innerHTML=`<p class="sec">Categories</p><div class="cat3">${Object.entries(CAT).map(([k,v])=>{const sample=IT.find(o=>o.cat===k);return `<button type="button" data-cat="${k}">${thumb(sample)}<b>${v[0]}</b><small>(${IT.filter(o=>o.cat===k).length})</small></button>`}).join('')}</div>
+  <p class="sec" style="margin-top:22px">Rarity</p><div class="leg">${RAR.map((r,i)=>`<button type="button" data-rar="${i}" style="--r:${r[1]}"><i></i>${r[0]}</button>`).join('')}</div>`;return}
+ let l=IT.filter(o=>dbCat==='all'||o.cat===dbCat);if(fn&&dbSub)l=l.filter(o=>fn(o)===dbSub);
+ if(dbR.size)l=l.filter(o=>o.t&&o.t.some(t=>dbR.has(t))&&(o.cat!=='weapons'||o.u||o.pw));
+ if(dbShell)l=l.filter(o=>o.cat!=='cores'||o.shell===dbShell||o.shell==='Shared');
+ if(q){const k=nz(q),ws=q.toLowerCase().split(/\s+/);l=l.filter(o=>{const s=(o.name+' '+o.sub+' '+o.desc+' '+CAT[o.cat][0]).toLowerCase();return nz(s).includes(k)||ws.every(w=>s.includes(w))})}
+ const chips=[...dbR].map(i=>RAR[i][0]).concat(dbShell?[dbShell+' cores']:[]);
+ if(dbSort==='rar')l=l.slice().sort((a,b)=>topT(b)-topT(a)||a.name.localeCompare(b.name));else if(dbSort==='az')l=l.slice().sort((a,b)=>a.name.localeCompare(b.name));
+ $('#dbout').innerHTML=`<div class="sortbar"><span>Sort</span>${[['def','Default'],['rar','Rarity'],['az','A–Z']].map(s=>`<button type="button" data-sort="${s[0]}" aria-pressed="${dbSort===s[0]}">${s[1]}</button>`).join('')}</div><p class="count">${l.length} item${l.length===1?'':'s'}${chips.length?' · '+chips.join(', ')+' <button type="button" data-clrf="1" style="border:0;background:none;color:var(--lime);font:inherit;padding:0 4px">clear</button>':''}</p>`+(l.length?`<div class="list">${l.map(o=>`<button type="button" class="irow" data-info="${o.id}">${thumb(o,'sm')}<span><b>${esc(o.name)}${newB(o)}</b><small>${esc(subT(o))}</small></span><span class="chev">›</span></button>`).join('')}</div>`:'<p class="empty">Nothing matches. Try another word or category.</p>')}
+$('#dbq').addEventListener('input',renderDB);
+$('#v-database').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='dbx'){$('#dbq').value='';renderDB();$('#dbq').focus();return}
+ if(d.sort){dbSort=d.sort;renderDB();return}
+ if(d.cat){dbCat=d.cat;dbSub='';renderDB();return}if(d.sub!=null){dbSub=d.sub;renderDB();return}
+ if(d.rar!=null){dbR=new Set([+d.rar]);renderDB();return}
+ if(d.clrf){dbR=new Set();dbShell='';renderDB();return}
+ if(b.id==='dbflt'){tmpR=new Set(dbR);tmpS=dbShell;openS('flt',b)}});
+/* ---------- map ---------- */
+function renderZones(){$('#zones').innerHTML=ZONES.map((z,i)=>{const k='zones:'+slug(z.n),has=PIC.has(k);return `<article class="zc"><div class="pic">${has?`<img src="${PIC.get(k)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:scene(z.sc,'z'+i)}<label class="zpic" for="zf${i}">${has?'Change picture':'+ Picture'}</label><input type="file" id="zf${i}" data-zk="${k}" accept="image/*" hidden>${has?`<button type="button" class="zdel" data-zdel="${k}" aria-label="Remove picture">×</button>`:''}<h3>${z.n}</h3><span class="pips" aria-label="Danger ${z.d} of 4">${[1,2,3,4].map(k=>`<i class="${k<=z.d?'on':''}"></i>`).join('')}</span></div><div class="b"><span class="small mute">${z.s}</span><p>${z.t}</p><p class="tip"><b>Tip:</b> ${z.tip}</p></div></article>`}).join('')}
+$('#zones').addEventListener('change',async e=>{const k=e.target.dataset.zk;if(!k||!e.target.files[0])return;try{picPut(k,await shrink(e.target.files[0]));renderZones();toast('Picture added on this device')}catch(err){toast('That image couldn’t be read')}});
+$('#zones').addEventListener('click',e=>{const b=e.target.closest('[data-zdel]');if(b){picDel(b.dataset.zdel);renderZones();toast('Picture removed')}});
+$('#modes').innerHTML=MODES.map(m=>`<div class="mode" style="border-left-color:${m.c}"><h3>${m.n}</h3><p>${m.t}</p></div>`).join('');
+
+/* ---------- home ---------- */
+function renderHome(){const a=builds.find(b=>b.id===activeId)||builds[0];const s=shellOf(a?a.shell:'Destroyer');
+ $('#hart').innerHTML=avatar({...s,c:'#ff5b1f'},1);
+ $('#hact').innerHTML=a?`<p class="sec">Active loadout</p><div class="lrow on"><button type="button" class="lr" data-hopen="1"><span class="av">${avatar(s)}</span><span><b>${esc(a.name)}</b><small>${s.n} · ${esc(a.w[0].n)} + ${esc(a.w[1].n)}</small></span></button><span class="chev" style="color:var(--mute);font-size:22px;padding-right:8px">›</span></div>`:''}
+$('#hact').addEventListener('click',e=>{if(e.target.closest('[data-hopen]')){const i=builds.findIndex(b=>b.id===activeId);openSum(i<0?0:i)}});
+
+/* ---------- routing ---------- */
+const VIEWS=['home','loadouts','build','database','more','sum','ready'];let cur='';
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){let v=location.hash.slice(1);if(v==='loadout')v='build';if(v==='map')v='more';if(!VIEWS.includes(v))v='home';cur=v;$('#topbar').hidden=v!=='home';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('.nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v||(a.dataset.also||'').split(' ').includes(v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='home')renderHome();if(v==='loadouts')renderLoadouts();if(v==='build')renderBuild();if(v==='database')renderDB();if(v==='sum')renderSum();if(v==='ready')renderReady();scrollTo(0,0)}
+addEventListener('hashchange',route);
+(function(){let seen=false;try{seen=!!localStorage.getItem('mc-welcome')}catch(x){}if(seen)return;const w=document.createElement('div');w.className='wel';w.innerHTML=`<div class="wc" role="dialog" aria-modal="true" aria-labelledby="wt"><label class="wno"><input type="checkbox" id="wno"><span>Don’t show again</span></label><span class="whex"></span><h2 id="wt">Welcome, Runner</h2><p class="mute">Your locker for Marathon loadouts.</p><ol><li><b>Build</b> a loadout slot by slot – only compatible mods show up.</li><li><b>Look up</b> any item in the database, with rarity colours and ★ gold mods.</li><li><b>Share</b> a finished build as text or as an import code.</li></ol><p class="small mute">Unofficial fan tool – not made by or affiliated with Bungie. Item info comes from community sources and may change with patches.</p><button type="button" class="btn w" id="wgo">Let’s go</button></div>`;document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));w.querySelector('#wgo').onclick=()=>{try{if(w.querySelector('#wno').checked)localStorage.setItem('mc-welcome','1')}catch(x){}w.classList.remove('on');setTimeout(()=>w.remove(),250)};w.querySelector('#wgo').focus()})();
+(function(){const t=document.createElement('button');t.type='button';t.className='totop';t.setAttribute('aria-label','Back to top');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>';t.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(t);let r=0;addEventListener('scroll',()=>{if(r)return;r=requestAnimationFrame(()=>{r=0;t.classList.toggle('on',scrollY>900&&innerHeight+scrollY<document.documentElement.scrollHeight-220)})},{passive:true})})();
+keepLocal();route();renderLoadouts();setSync('local');cloudInit();picsLoad();renderZones();
+
+}
+</script>
+<style>
+/* restyle: graphic, high-contrast field kit */
+:root{--bg:#09090b;--s1:#131316;--s2:#1b1b20;--s3:#26262d;--line:#2a2a31;--ink:#f3f3ee;--mute:#8e8e98;--lime:#ff5b1f;--on:#0a0a0b;--hot:#ff3d7f;--paper:#f1efe8}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg)}
+h1,h2,h3,.vh h1,.lrow b,.btn,.nav a,.utabs button,.hlinks a,.sumh h2,.ready h2,.dname,.tag{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:118%;letter-spacing:-.01em}
+h1,h2,h3{font-weight:850;text-transform:uppercase}
+.app{max-width:1100px}
+.vh{padding:22px 0 14px;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.vh h1{font-size:clamp(30px,7vw,46px);line-height:.95}
+.ib{border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+/* nav: floating glass bar */
+.nav{background:rgba(14,14,17,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid #ffffff14}
+.nav a{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-stretch:110%}
+.nav a[aria-current=page]{color:var(--on);background:var(--lime);border-radius:14px}
+.nav a[aria-current=page] svg{color:var(--on)}
+/* buttons */
+.btn{border-radius:14px;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.01em}
+.btn:not(.o):not(.g){background:var(--lime);color:var(--on);border-color:var(--lime);box-shadow:0 6px 0 #b83a0c}
+.btn:not(.o):not(.g):active{transform:translateY(3px);box-shadow:0 3px 0 #b83a0c}
+.btn.o{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+/* home hero: poster */
+.hero{background:var(--lime);border:0;border-radius:24px;min-height:min(78vw,430px);justify-content:flex-start}
+.hero .hart::after{display:none}
+.hero .tag{position:relative;z-index:1;color:var(--on);padding:22px 20px 0;font-size:clamp(40px,11vw,68px);line-height:.9;font-weight:900;max-width:60%}
+.hero .tag em{color:var(--on);-webkit-text-stroke:0;background:var(--on);color:var(--lime);padding:0 .12em;box-decoration-break:clone}
+.hero .hsub{position:relative;z-index:1;color:#111;padding:12px 20px 0;max-width:46%;font-weight:600;font-size:15px}
+.hlinks a,.hlinks button{background:var(--s1);border-radius:16px;min-height:62px;font-size:17px}
+.hlinks a:hover{border-color:var(--lime)}
+/* cards */
+.lbig{border:0;border-radius:22px;background:var(--paper);color:var(--on)}
+.lbig .lhead{aspect-ratio:16/8}
+.lbig .lhead .t b{color:var(--on)}.lbig .lhead .t small{color:#333}
+.lbig .strip .th{background:#e1e0d8;border-color:#cfcec5;color:#16161a}
+.lrow{border-radius:18px;background:var(--s1);border-color:var(--line);transition:border-color .15s,transform .15s}
+.lrow:hover{border-color:#44444d}
+.lrow .av{border-radius:14px}
+.lrow b{font-size:20px;font-weight:850}
+.lrow.on{border:2px solid var(--lime)}
+.utabs{border-bottom:1px solid var(--line)}
+.utabs button{text-transform:uppercase;font-weight:800;font-size:15px}
+.utabs button[aria-pressed=true]{color:var(--ink);border-color:var(--lime);border-bottom-width:4px}
+.chips button{border-radius:999px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.cat3 button{border-radius:18px;background:var(--s1);transition:border-color .15s}
+.cat3 button:hover{border-color:var(--lime)}
+.cat3 b{font-family:Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;font-size:13px;font-weight:800}
+.irow{border-radius:16px}
+.th{border-radius:12px}
+.badge{border-radius:6px;font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800}
+.sec{font-family:Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;font-weight:850;color:var(--ink);font-size:15px;letter-spacing:0;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:2px;background:var(--line)}
+.srch input{border-radius:14px;background:var(--s1);min-height:52px}
+.srow{border-radius:16px}
+.ready .ok{background:var(--lime);box-shadow:none;border-radius:24px;transform:rotate(-4deg)}
+.who .pic{border-radius:20px;overflow:hidden}
+.layer .sheet,.layer .panel{border-radius:24px 24px 0 0}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+.lbig .lhead .t{color:var(--on)}.lbig .lhead .t b{font-size:clamp(24px,6vw,34px);max-width:62%;line-height:.95}
+.lhead .t{max-width:100%}
+.syncLbl{display:flex!important;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;border:1px solid #2a2a30;background:#141417;color:#f1efe8!important;font:600 13px/1.3 Inter,system-ui,sans-serif}
+.syncLbl::before{width:10px!important;height:10px!important;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.syncLbl[data-s=cloud]{border-color:rgba(255,91,31,.55);background:rgba(255,91,31,.08)}
+.syncLbl[data-s=local]::before{background:#ffd34d!important}.syncLbl[data-s=local]{border-color:rgba(255,211,77,.4)}
+.syncLbl[data-s=error]{border-color:#ff4d6d}
+.links .mb{display:inline-flex;align-items:center;gap:8px}
+.links .mb i{width:9px;height:9px;border-radius:50%;background:var(--rc);flex:none}
+.links .mb.gold{border-color:#ffd34d!important;background:rgba(255,211,77,.12)!important;color:#ffe9a3!important;font-weight:700}
+/* QoL polish */
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+button,.btn,a.ib,.irow,.lrow,.lbig{transition:transform .12s ease,background-color .15s ease,border-color .15s ease,opacity .15s}
+button:active,.btn:active,a.ib:active{transform:scale(.97)}
+.irow:active,.lrow:active{transform:scale(.99)}
+.view.on{animation:vin .28s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.srch{position:relative}.sx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:#2a2a30;color:#f1efe8;font-size:18px;line-height:1;display:grid;place-items:center}
+.sx:active{transform:translateY(-50%) scale(.92)}
+.sortbar{display:flex;align-items:center;gap:6px;margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.sortbar span{margin-right:4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.sortbar button{border:1px solid #2a2a30;background:#141417;color:#c9c7c0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.sortbar button[aria-pressed=true]{background:#ff5b1f;border-color:#ff5b1f;color:#140a05}
+.totop{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid #2a2a30;background:rgba(20,20,23,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f1efe8;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;box-shadow:0 8px 24px #0008}
+.totop.on{opacity:1;pointer-events:auto;transform:none}.totop svg{width:22px;height:22px}
+.wel{position:fixed;inset:0;z-index:200;background:rgba(5,5,7,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:end center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .25s}
+.wel.on{opacity:1}
+.wc{width:min(100%,460px);background:#141417;border:1px solid #2a2a30;border-radius:26px;padding:24px 22px 20px;transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px #000a}
+.wel.on .wc{transform:none}
+.wc h2{font-size:30px;margin:12px 0 4px}.wc p{margin:0 0 12px}
+.wc ol{margin:6px 0 14px;padding-left:20px;display:grid;gap:8px}.wc li{line-height:1.4}
+.whex{display:block;width:44px;height:44px;background:#ff5b1f;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+#toast{border-radius:16px!important;box-shadow:0 12px 36px #000a}
+@media (prefers-reduced-motion:reduce){.view.on,.wc,.totop{animation:none!important;transition:none!important}}
+.wc{position:relative}
+.wno{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#c9c7c0;cursor:pointer;padding:6px 10px;border:1px solid #2a2a30;border-radius:999px;background:#1b1b1f}
+.wno input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border-radius:5px;border:2px solid #5a5a63;background:transparent;display:grid;place-items:center;flex:none}
+.wno input:checked{background:#ff5b1f;border-color:#ff5b1f}
+.wno input:checked::after{content:"";width:5px;height:9px;border:solid #140a05;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* lock horizontal movement + keep clear of the notch / status bar */
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+html{touch-action:pan-y pinch-zoom}
+.utabs,.chips,.scroll,.strip,.shellbar,.sortbar{touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+body{position:relative;padding-top:env(safe-area-inset-top)}
+.pn{max-height:calc(100% - env(safe-area-inset-top) - 12px)!important}
+@media(min-width:861px){.pn{max-height:100%!important}}
+.wel{padding-top:calc(16px + env(safe-area-inset-top))}
+/* save button in normal flow + bigger device-aware top spacing */
+.save{position:static!important;margin:18px 0 8px!important}
+:root{--st:env(safe-area-inset-top,0px)}
+@media (pointer:coarse){:root{--st:max(env(safe-area-inset-top,0px),56px)}}
+body{padding-top:var(--st)!important}
+.pn{max-height:calc(100% - var(--st) - 12px)!important}
+@media(min-width:861px){.pn{max-height:100%!important}}
+.wel{padding-top:calc(16px + var(--st))!important}
+.xo{font:700 13px/1.2 Inter,system-ui,sans-serif;color:#5ff0ff;text-transform:none;letter-spacing:0;white-space:nowrap}
+.sec span{white-space:nowrap}
+</style>
+</body>
+</html>
